@@ -102,7 +102,6 @@ export const sl: Messages = {
     other: "obdobij po {days} dni",
   },
 
-  "habit.eyebrow": "Pregled navade",
   "habit.consistency": "Rednost",
   "habit.consistencyNote": "v zaključenih obdobjih",
   "habit.successful": "Uspešna obdobja",
@@ -119,7 +118,6 @@ export const sl: Messages = {
   "habit.previousScore": "{score} % v prejšnjih 12 mesecih",
   "habit.noRepeat": "Brez ponavljanja",
 
-  "manual.eyebrow": "Ročni vnosi",
   "manual.title": "Dodaj pozabljen vnos",
   "manual.text": "Ročni vnosi štejejo skupaj z opravili, dokončanimi v Todoistu, in se ob sinhronizaciji ohranijo.",
   "manual.date": "Datum izvedbe",
@@ -215,9 +213,7 @@ export const sl: Messages = {
   },
   "rhythm.weeklyNote": "Kateri koli dnevi od ponedeljka do nedelje",
 
-  "vacations.eyebrow": "Premori",
   "vacations.intro": "Dodaj svojo odsotnost in izberi navade, ki naj štejejo še naprej.",
-  "vacations.new": "Nov dopust",
   "vacations.plan": "Načrtuj odsotnost",
   "vacations.name": "Naslov",
   "vacations.nameInput": "Naslov dopusta",
@@ -235,7 +231,6 @@ export const sl: Messages = {
   "vacations.delete": "Izbriši: {title}",
   "vacations.empty": "Dopustov še ni",
   "vacations.emptyNote": "Tvoje navade se spremljajo običajno, dokler ne dodaš odsotnosti.",
-  "vacations.habits": "Navade med dopustom",
   "vacations.habitsTitle": "Kaj naj šteje še naprej?",
   "vacations.habitsText":
     "Privzeto je vse začasno ustavljeno. Vklopi samo navade, ki jih želiš spremljati med odsotnostjo.",

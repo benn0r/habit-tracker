@@ -94,7 +94,6 @@ export const ptBR: Messages = {
   "unit.week": { one: "semana", other: "semanas" },
   "unit.period": { one: "período de {days} dias", other: "períodos de {days} dias" },
 
-  "habit.eyebrow": "Resumo do hábito",
   "habit.consistency": "Constância",
   "habit.consistencyNote": "nos períodos concluídos",
   "habit.successful": "Períodos bem-sucedidos",
@@ -111,7 +110,6 @@ export const ptBR: Messages = {
   "habit.previousScore": "{score}% nos 12 meses anteriores",
   "habit.noRepeat": "Sem repetição",
 
-  "manual.eyebrow": "Registros manuais",
   "manual.title": "Adicionar um registro esquecido",
   "manual.text":
     "Os registros manuais contam junto com as tarefas concluídas no Todoist e são mantidos ao sincronizar.",
@@ -197,9 +195,7 @@ export const ptBR: Messages = {
   "rhythm.weekly": { one: "Uma vez por semana", other: "{count} vezes por semana" },
   "rhythm.weeklyNote": "Quaisquer dias, de segunda a domingo",
 
-  "vacations.eyebrow": "Pausas",
   "vacations.intro": "Adicione suas ausências e escolha os hábitos que devem continuar contando.",
-  "vacations.new": "Novas férias",
   "vacations.plan": "Planeje uma ausência",
   "vacations.name": "Título",
   "vacations.nameInput": "Título das férias",
@@ -217,7 +213,6 @@ export const ptBR: Messages = {
   "vacations.delete": "Excluir {title}",
   "vacations.empty": "Ainda não há férias",
   "vacations.emptyNote": "Seus hábitos continuam normalmente até você adicionar uma ausência.",
-  "vacations.habits": "Hábitos durante as férias",
   "vacations.habitsTitle": "O que deve continuar contando?",
   "vacations.habitsText":
     "Tudo fica pausado por padrão. Ative apenas os hábitos que você quer acompanhar enquanto estiver fora.",

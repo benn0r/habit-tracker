@@ -96,7 +96,6 @@ export const srLatn: Messages = {
   "unit.week": { one: "nedelja", few: "nedelje", other: "nedelja" },
   "unit.period": { one: "period od {days} dana", few: "perioda od {days} dana", other: "perioda od {days} dana" },
 
-  "habit.eyebrow": "Pregled navike",
   "habit.consistency": "Doslednost",
   "habit.consistencyNote": "u završenim periodima",
   "habit.successful": "Uspešni periodi",
@@ -113,7 +112,6 @@ export const srLatn: Messages = {
   "habit.previousScore": "{score}% u prethodnih 12 meseci",
   "habit.noRepeat": "Bez ponavljanja",
 
-  "manual.eyebrow": "Ručni unosi",
   "manual.title": "Dodaj zaboravljeni unos",
   "manual.text":
     "Ručni unosi se računaju zajedno sa zadacima završenim u Todoistu i ostaju sačuvani pri sinhronizaciji.",
@@ -199,9 +197,7 @@ export const srLatn: Messages = {
   "rhythm.weekly": { one: "Jednom nedeljno", few: "{count} puta nedeljno", other: "{count} puta nedeljno" },
   "rhythm.weeklyNote": "Bilo koji dani, od ponedeljka do nedelje",
 
-  "vacations.eyebrow": "Pauze",
   "vacations.intro": "Dodaj svoje odsustvo i izaberi navike koje se i dalje računaju.",
-  "vacations.new": "Novi odmor",
   "vacations.plan": "Isplaniraj odsustvo",
   "vacations.name": "Naslov",
   "vacations.nameInput": "Naslov odmora",
@@ -219,7 +215,6 @@ export const srLatn: Messages = {
   "vacations.delete": "Izbriši: {title}",
   "vacations.empty": "Još nema odmora",
   "vacations.emptyNote": "Tvoje navike se prate normalno dok ne dodaš odsustvo.",
-  "vacations.habits": "Navike tokom odmora",
   "vacations.habitsTitle": "Šta i dalje treba da se računa?",
   "vacations.habitsText": "Sve je podrazumevano pauzirano. Uključi samo navike koje želiš da pratiš tokom odsustva.",
   "vacations.tracked": "Prati se tokom odmora",

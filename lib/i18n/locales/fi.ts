@@ -93,7 +93,6 @@ export const fi: Messages = {
   "unit.week": { one: "viikko", other: "viikkoa" },
   "unit.period": { one: "jakso ({days} päivää)", other: "jaksoa ({days} päivää)" },
 
-  "habit.eyebrow": "Tavan yleiskatsaus",
   "habit.consistency": "Säännöllisyys",
   "habit.consistencyNote": "päättyneiltä jaksoilta",
   "habit.successful": "Onnistuneet jaksot",
@@ -110,7 +109,6 @@ export const fi: Messages = {
   "habit.previousScore": "{score} % edeltävien 12 kuukauden aikana",
   "habit.noRepeat": "Ei toistoa",
 
-  "manual.eyebrow": "Omat merkinnät",
   "manual.title": "Lisää unohtunut merkintä",
   "manual.text":
     "Omat merkinnät lasketaan yhdessä Todoistissa valmistuneiden tehtävien kanssa, ja ne säilyvät synkronoitaessa.",
@@ -195,9 +193,7 @@ export const fi: Messages = {
   "rhythm.weekly": { one: "Kerran viikossa", other: "{count} kertaa viikossa" },
   "rhythm.weeklyNote": "Mitkä tahansa päivät, maanantaista sunnuntaihin",
 
-  "vacations.eyebrow": "Tauot",
   "vacations.intro": "Lisää poissaolosi ja valitse, mitkä tavat lasketaan edelleen.",
-  "vacations.new": "Uusi loma",
   "vacations.plan": "Suunnittele poissaolo",
   "vacations.name": "Nimi",
   "vacations.nameInput": "Loman nimi",
@@ -215,7 +211,6 @@ export const fi: Messages = {
   "vacations.delete": "Poista {title}",
   "vacations.empty": "Ei vielä lomia",
   "vacations.emptyNote": "Tapasi jatkuvat normaalisti, kunnes lisäät poissaolon.",
-  "vacations.habits": "Tavat loman aikana",
   "vacations.habitsTitle": "Mitä lasketaan edelleen?",
   "vacations.habitsText":
     "Kaikki on oletuksena tauolla. Ota käyttöön vain tavat, joita haluat seurata poissa ollessasi.",

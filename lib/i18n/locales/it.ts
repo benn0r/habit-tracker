@@ -93,7 +93,6 @@ export const it: Messages = {
   "unit.week": { one: "settimana", other: "settimane" },
   "unit.period": { one: "periodo di {days} giorni", other: "periodi di {days} giorni" },
 
-  "habit.eyebrow": "Panoramica dell’abitudine",
   "habit.consistency": "Costanza",
   "habit.consistencyNote": "sui periodi conclusi",
   "habit.successful": "Periodi riusciti",
@@ -110,7 +109,6 @@ export const it: Messages = {
   "habit.previousScore": "{score}% nei 12 mesi precedenti",
   "habit.noRepeat": "Nessuna ripetizione",
 
-  "manual.eyebrow": "Registrazioni manuali",
   "manual.title": "Aggiungi una registrazione dimenticata",
   "manual.text":
     "Le registrazioni manuali contano insieme ai completamenti di Todoist e restano intatte durante la sincronizzazione.",
@@ -197,9 +195,7 @@ export const it: Messages = {
   "rhythm.weekly": { one: "Una volta a settimana", other: "{count} volte a settimana" },
   "rhythm.weeklyNote": "Giorni qualsiasi, da lunedì a domenica",
 
-  "vacations.eyebrow": "Pause",
   "vacations.intro": "Aggiungi le tue assenze e scegli quali abitudini continuano a contare.",
-  "vacations.new": "Nuova vacanza",
   "vacations.plan": "Pianifica un’assenza",
   "vacations.name": "Titolo",
   "vacations.nameInput": "Titolo della vacanza",
@@ -217,7 +213,6 @@ export const it: Messages = {
   "vacations.delete": "Elimina {title}",
   "vacations.empty": "Ancora nessuna vacanza",
   "vacations.emptyNote": "Le tue abitudini continuano normalmente finché non aggiungi un’assenza.",
-  "vacations.habits": "Abitudini in vacanza",
   "vacations.habitsTitle": "Cosa deve continuare a contare?",
   "vacations.habitsText":
     "Tutto è in pausa per impostazione predefinita. Attiva solo le abitudini da monitorare mentre sei via.",

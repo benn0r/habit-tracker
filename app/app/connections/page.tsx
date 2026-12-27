@@ -5,6 +5,7 @@ import { createOAuth, WRITE_SCOPE } from "@/lib/oauth";
 import { getTranslator } from "@/lib/i18n/server";
 import { siteUrl } from "@/lib/site";
 import Analytics from "@/app/Analytics";
+import Icon from "@/app/Icon";
 import { rich } from "@/app/rich";
 import SiteFooter from "@/app/SiteFooter";
 
@@ -19,7 +20,9 @@ export default async function ConnectionsPage() {
   return (
     <main className="access-shell">
       <Analytics />
-      <a href="/app">← {t("apps.back")}</a>
+      <a href="/app">
+        <Icon name="back" /> {t("apps.back")}
+      </a>
       <section className="access-card">
         <h1>{t("nav.apps")}</h1>
         {grants.length ? (

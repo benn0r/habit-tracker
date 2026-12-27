@@ -17,6 +17,7 @@
     "format:check": "prettier --check ."
   },
   "dependencies": {
+    "@fontsource-variable/onest": "^6.0.1",
     "@modelcontextprotocol/sdk": "^1.32.1",
     "better-sqlite3": "^13.0.1",
     "jose": "^6.0.11",

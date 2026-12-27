@@ -44,7 +44,7 @@ test("adds vacations and configures which habits keep tracking", async ({ contex
   });
 
   await page.goto("/app/vacations");
-  await expect(page.getByRole("heading", { name: "Vacations" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Vacations", exact: true })).toBeVisible();
   await expect(page.locator("main.shell > .vacation-content > footer.site-footer")).toBeAttached();
   await expect(page.locator("body > footer.site-footer")).toHaveCount(0);
   await expect(page.locator("aside")).toBeVisible();

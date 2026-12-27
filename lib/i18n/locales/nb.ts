@@ -92,7 +92,6 @@ export const nb: Messages = {
   "unit.week": { one: "uke", other: "uker" },
   "unit.period": { one: "periode på {days} dager", other: "perioder på {days} dager" },
 
-  "habit.eyebrow": "Oversikt over vanen",
   "habit.consistency": "Stabilitet",
   "habit.consistencyNote": "for fullførte perioder",
   "habit.successful": "Vellykkede perioder",
@@ -109,7 +108,6 @@ export const nb: Messages = {
   "habit.previousScore": "{score} % i de foregående 12 månedene",
   "habit.noRepeat": "Ingen gjentakelse",
 
-  "manual.eyebrow": "Manuelle registreringer",
   "manual.title": "Legg til en glemt registrering",
   "manual.text":
     "Manuelle registreringer teller sammen med fullførte Todoist-oppgaver og beholdes når du synkroniserer.",
@@ -194,9 +192,7 @@ export const nb: Messages = {
   "rhythm.weekly": { one: "Én gang i uken", other: "{count} ganger i uken" },
   "rhythm.weeklyNote": "Valgfrie dager, mandag til søndag",
 
-  "vacations.eyebrow": "Pauser",
   "vacations.intro": "Legg til fraværet ditt, og velg vanene som fortsatt skal telle.",
-  "vacations.new": "Ny ferie",
   "vacations.plan": "Planlegg fravær",
   "vacations.name": "Tittel",
   "vacations.nameInput": "Tittel på ferien",
@@ -214,7 +210,6 @@ export const nb: Messages = {
   "vacations.delete": "Slett {title}",
   "vacations.empty": "Ingen ferier ennå",
   "vacations.emptyNote": "Vanene dine fortsetter som normalt til du legger til fravær.",
-  "vacations.habits": "Vaner i ferien",
   "vacations.habitsTitle": "Hva skal fortsatt telle?",
   "vacations.habitsText": "Alt er satt på pause som standard. Slå bare på vaner du vil registrere mens du er borte.",
   "vacations.tracked": "Registreres i ferier",

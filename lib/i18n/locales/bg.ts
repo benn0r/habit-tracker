@@ -93,7 +93,6 @@ export const bg: Messages = {
   "unit.week": { one: "седмица", other: "седмици" },
   "unit.period": { one: "период от {days} дни", other: "периода от {days} дни" },
 
-  "habit.eyebrow": "Преглед на навика",
   "habit.consistency": "Постоянство",
   "habit.consistencyNote": "за завършените периоди",
   "habit.successful": "Успешни периоди",
@@ -110,7 +109,6 @@ export const bg: Messages = {
   "habit.previousScore": "{score}% за предходните 12 месеца",
   "habit.noRepeat": "Без повторение",
 
-  "manual.eyebrow": "Ръчни записи",
   "manual.title": "Добави забравен запис",
   "manual.text": "Ръчните записи се броят заедно със завършените задачи в Todoist и се запазват при синхронизация.",
   "manual.date": "Дата на изпълнение",
@@ -194,9 +192,7 @@ export const bg: Messages = {
   "rhythm.weekly": { one: "Веднъж седмично", other: "{count} пъти седмично" },
   "rhythm.weeklyNote": "Които и да е дни, от понеделник до неделя",
 
-  "vacations.eyebrow": "Почивки",
   "vacations.intro": "Добави отсъствието си и избери кои навици да продължат да се броят.",
-  "vacations.new": "Нов отпуск",
   "vacations.plan": "Планирай отсъствие",
   "vacations.name": "Заглавие",
   "vacations.nameInput": "Заглавие на отпуска",
@@ -214,7 +210,6 @@ export const bg: Messages = {
   "vacations.delete": "Изтрий {title}",
   "vacations.empty": "Още няма отпуски",
   "vacations.emptyNote": "Навиците ти продължават нормално, докато не добавиш отсъствие.",
-  "vacations.habits": "Навици по време на отпуск",
   "vacations.habitsTitle": "Какво да продължи да се брои?",
   "vacations.habitsText":
     "По подразбиране всичко е на пауза. Включи само навиците, които искаш да следиш, докато те няма.",

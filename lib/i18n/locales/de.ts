@@ -92,7 +92,6 @@ export const de: Messages = {
   "unit.week": { one: "Woche", other: "Wochen" },
   "unit.period": { one: "Zeitraum à {days} Tage", other: "Zeiträume à {days} Tage" },
 
-  "habit.eyebrow": "Gewohnheit im Überblick",
   "habit.consistency": "Konstanz",
   "habit.consistencyNote": "über abgeschlossene Zeiträume",
   "habit.successful": "Erfolgreiche Zeiträume",
@@ -109,7 +108,6 @@ export const de: Messages = {
   "habit.previousScore": "{score}% in den 12 Monaten davor",
   "habit.noRepeat": "Keine Wiederholung",
 
-  "manual.eyebrow": "Manuelle Einträge",
   "manual.title": "Vergessenen Eintrag nachtragen",
   "manual.text":
     "Manuelle Einträge zählen zusammen mit den Todoist-Erledigungen und bleiben beim Synchronisieren erhalten.",
@@ -195,9 +193,7 @@ export const de: Messages = {
   "rhythm.weekly": { one: "Einmal pro Woche", other: "{count}-mal pro Woche" },
   "rhythm.weeklyNote": "Beliebige Tage, Montag bis Sonntag",
 
-  "vacations.eyebrow": "Pausen",
   "vacations.intro": "Trage deine Ferien ein und wähle, welche Gewohnheiten weiter zählen.",
-  "vacations.new": "Neue Ferien",
   "vacations.plan": "Auszeit planen",
   "vacations.name": "Titel",
   "vacations.nameInput": "Titel der Ferien",
@@ -215,7 +211,6 @@ export const de: Messages = {
   "vacations.delete": "{title} löschen",
   "vacations.empty": "Noch keine Ferien",
   "vacations.emptyNote": "Deine Gewohnheiten laufen normal weiter, bis du Ferien einträgst.",
-  "vacations.habits": "Gewohnheiten in den Ferien",
   "vacations.habitsTitle": "Was soll weiter zählen?",
   "vacations.habitsText":
     "Standardmässig ist alles pausiert. Schalte nur ein, was du auch unterwegs erfassen möchtest.",
