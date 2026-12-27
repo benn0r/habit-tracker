@@ -90,7 +90,6 @@ export const ja: Messages = {
   "unit.week": { other: "週" },
   "unit.period": { other: "期間（{days}日ごと）" },
 
-  "habit.eyebrow": "習慣の概要",
   "habit.consistency": "達成率",
   "habit.consistencyNote": "完了した期間",
   "habit.successful": "達成した期間",
@@ -107,7 +106,6 @@ export const ja: Messages = {
   "habit.previousScore": "その前の12か月は{score}%",
   "habit.noRepeat": "繰り返しなし",
 
-  "manual.eyebrow": "手動の記録",
   "manual.title": "忘れた記録を追加",
   "manual.text": "手動の記録はTodoistの完了と合わせて数えられ、同期しても残ります。",
   "manual.date": "実施日",
@@ -188,9 +186,7 @@ export const ja: Messages = {
   "rhythm.weekly": { other: "週{count}回" },
   "rhythm.weeklyNote": "月曜から日曜の好きな日",
 
-  "vacations.eyebrow": "記録の休止",
   "vacations.intro": "不在の期間を追加し、引き続き数える習慣を選びます。",
-  "vacations.new": "新しい休暇",
   "vacations.plan": "不在の予定を立てる",
   "vacations.name": "タイトル",
   "vacations.nameInput": "休暇のタイトル",
@@ -208,7 +204,6 @@ export const ja: Messages = {
   "vacations.delete": "{title}を削除",
   "vacations.empty": "休暇はまだありません",
   "vacations.emptyNote": "休暇を追加するまで、習慣は通常どおり続きます。",
-  "vacations.habits": "休暇中の習慣",
   "vacations.habitsTitle": "何を引き続き数えますか？",
   "vacations.habitsText": "初期設定ではすべて休止します。不在中も記録したい習慣だけをオンにしてください。",
   "vacations.tracked": "休暇中も記録",

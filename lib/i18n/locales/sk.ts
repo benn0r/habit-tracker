@@ -92,7 +92,6 @@ export const sk: Messages = {
   "unit.week": { one: "týždeň", few: "týždne", other: "týždňov" },
   "unit.period": { one: "obdobie po {days} dňoch", few: "obdobia po {days} dňoch", other: "období po {days} dňoch" },
 
-  "habit.eyebrow": "Prehľad návyku",
   "habit.consistency": "Pravidelnosť",
   "habit.consistencyNote": "v dokončených obdobiach",
   "habit.successful": "Úspešné obdobia",
@@ -109,7 +108,6 @@ export const sk: Messages = {
   "habit.previousScore": "{score} % v predchádzajúcich 12 mesiacoch",
   "habit.noRepeat": "Bez opakovania",
 
-  "manual.eyebrow": "Ručné záznamy",
   "manual.title": "Doplniť zabudnutý záznam",
   "manual.text":
     "Ručné záznamy sa počítajú spolu s úlohami dokončenými v Todoiste a pri synchronizácii zostanú zachované.",
@@ -195,9 +193,7 @@ export const sk: Messages = {
   "rhythm.weekly": { one: "Raz týždenne", few: "{count}-krát týždenne", other: "{count}-krát týždenne" },
   "rhythm.weeklyNote": "Ľubovoľné dni od pondelka do nedele",
 
-  "vacations.eyebrow": "Prestávky",
   "vacations.intro": "Pridaj svoju neprítomnosť a vyber návyky, ktoré sa majú naďalej počítať.",
-  "vacations.new": "Nová dovolenka",
   "vacations.plan": "Naplánuj si voľno",
   "vacations.name": "Názov",
   "vacations.nameInput": "Názov dovolenky",
@@ -215,7 +211,6 @@ export const sk: Messages = {
   "vacations.delete": "Odstrániť: {title}",
   "vacations.empty": "Zatiaľ žiadne dovolenky",
   "vacations.emptyNote": "Tvoje návyky sa sledujú ako zvyčajne, kým nepridáš voľno.",
-  "vacations.habits": "Návyky počas dovolenky",
   "vacations.habitsTitle": "Čo sa má naďalej počítať?",
   "vacations.habitsText": "Predvolene je všetko pozastavené. Zapni len návyky, ktoré chceš sledovať aj na cestách.",
   "vacations.tracked": "Sleduje sa počas dovoleniek",

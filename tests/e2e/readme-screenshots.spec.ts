@@ -70,3 +70,28 @@ test("captures the fantasy-data app dashboard for the README", async ({ context,
     fullPage: false,
   });
 });
+
+test("captures the landing page and the dark theme for the README", async ({ context, page }, testInfo) => {
+  test.skip(testInfo.project.name === "mobile-chromium", "Desktop only");
+  await freezeTime(page);
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto("/");
+  await page.evaluate(() => document.fonts.ready);
+  await page.screenshot({ path: path.resolve("docs/screenshots/habit-tracker-home.jpg"), type: "jpeg", quality: 88 });
+
+  await authenticate(context);
+  await page.route("**/api/dashboard", (route) =>
+    route.fulfill({
+      json: {
+        user: { name: "Lyra Moonwhisper", email: "lyra@moonkeep.example", last_sync: TEST_NOW.toISOString() },
+        habits,
+        completions: fantasyCompletions(),
+      },
+    }),
+  );
+  await page.emulateMedia({ colorScheme: "dark" });
+  await page.goto("/app?habit=flight");
+  await expect(page.locator(".year-grid i").first()).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  await page.screenshot({ path: path.resolve("docs/screenshots/habit-tracker-dark.jpg"), type: "jpeg", quality: 88 });
+});

@@ -94,7 +94,6 @@ export const fr: Messages = {
   "unit.week": { one: "semaine", other: "semaines" },
   "unit.period": { one: "période de {days} jours", other: "périodes de {days} jours" },
 
-  "habit.eyebrow": "Aperçu de l’habitude",
   "habit.consistency": "Régularité",
   "habit.consistencyNote": "sur les périodes terminées",
   "habit.successful": "Périodes réussies",
@@ -111,7 +110,6 @@ export const fr: Messages = {
   "habit.previousScore": "{score} % sur les 12 mois précédents",
   "habit.noRepeat": "Aucune répétition",
 
-  "manual.eyebrow": "Entrées manuelles",
   "manual.title": "Ajouter une entrée oubliée",
   "manual.text":
     "Les entrées manuelles comptent avec les tâches terminées dans Todoist et sont conservées lors de la synchronisation.",
@@ -197,9 +195,7 @@ export const fr: Messages = {
   "rhythm.weekly": { one: "Une fois par semaine", other: "{count} fois par semaine" },
   "rhythm.weeklyNote": "N’importe quels jours, du lundi au dimanche",
 
-  "vacations.eyebrow": "Pauses",
   "vacations.intro": "Ajoutez vos absences et choisissez les habitudes qui continuent de compter.",
-  "vacations.new": "Nouvelles vacances",
   "vacations.plan": "Planifier une absence",
   "vacations.name": "Titre",
   "vacations.nameInput": "Titre des vacances",
@@ -217,7 +213,6 @@ export const fr: Messages = {
   "vacations.delete": "Supprimer {title}",
   "vacations.empty": "Pas encore de vacances",
   "vacations.emptyNote": "Vos habitudes continuent normalement tant que vous n’ajoutez pas d’absence.",
-  "vacations.habits": "Habitudes pendant les vacances",
   "vacations.habitsTitle": "Qu’est-ce qui doit continuer à compter ?",
   "vacations.habitsText":
     "Tout est en pause par défaut. Activez uniquement les habitudes à suivre pendant votre absence.",

@@ -3,6 +3,7 @@
 import { FormEvent, useEffect, useState } from "react";
 import { scheduleLabel } from "@/lib/i18n/habits";
 import { localDate, type Vacation } from "@/lib/vacations";
+import Icon from "@/app/Icon";
 import { useI18n } from "@/app/I18nProvider";
 import SiteFooter from "@/app/SiteFooter";
 
@@ -21,7 +22,7 @@ const displayLabel = (habit: Habit) => habit.label_override || habit.content;
 
 export default function Vacations() {
   const i18n = useI18n();
-  const { t, upper, date } = i18n;
+  const { t, date } = i18n;
   const [data, setData] = useState<VacationData | null>(null);
   const [title, setTitle] = useState("");
   const [startDate, setStartDate] = useState("");
@@ -117,10 +118,12 @@ export default function Vacations() {
           </button>
         </div>
         <div className="side-content">
-          <div className="side-label">{upper("nav.yourHabits")}</div>
+          <div className="side-label">{t("nav.yourHabits")}</div>
           <div className="habit-nav">
             <a className="side-habit-link" href="/app">
-              <span className="habit-icon overview-icon">▦</span>
+              <span className="habit-icon overview-icon">
+                <Icon name="grid" />
+              </span>
               <span>
                 <strong>{t("nav.allHabits")}</strong>
                 <small>{t("nav.overview")}</small>
@@ -141,21 +144,25 @@ export default function Vacations() {
             ))}
           </div>
           <a className="vacations-link active" href="/app/vacations">
-            <span>☀</span>
+            <span>
+              <Icon name="sun" />
+            </span>
             <span>
               <strong>{t("nav.vacations")}</strong>
               <small>{t("nav.vacationsNote")}</small>
             </span>
           </a>
           <a className="vacations-link" href="/app/connections">
-            <span>⌁</span>
+            <span>
+              <Icon name="plug" />
+            </span>
             <span>
               <strong>{t("nav.apps")}</strong>
               <small>{t("nav.appsNote")}</small>
             </span>
           </a>
           <button className="sync" onClick={sync} disabled={syncing}>
-            <span className={syncing ? "spin" : ""}>↻</span> {syncing ? t("sync.busy") : t("sync.button")}
+            <Icon name="sync" className={syncing ? "spin" : ""} /> {syncing ? t("sync.busy") : t("sync.button")}
           </button>
           {data?.user && (
             <div className="profile">
@@ -166,7 +173,7 @@ export default function Vacations() {
               </span>
               <form action="/api/auth/logout" method="post">
                 <button title={t("nav.logout")} aria-label={t("nav.logout")}>
-                  ↗
+                  <Icon name="logout" />
                 </button>
               </form>
             </div>
@@ -175,15 +182,11 @@ export default function Vacations() {
       </aside>
       <section className="vacation-content">
         <header>
-          <div className="eyebrow">
-            <span /> {upper("vacations.eyebrow")}
-          </div>
           <h1>{t("nav.vacations")}</h1>
           <p>{t("vacations.intro")}</p>
         </header>
         <div className="vacation-layout">
           <form className="vacation-form" onSubmit={addVacation}>
-            <span>{upper("vacations.new")}</span>
             <h2>{t("vacations.plan")}</h2>
             <label>
               {t("vacations.name")}
@@ -230,7 +233,7 @@ export default function Vacations() {
           </form>
           <section className="vacation-list">
             <div className="section-heading">
-              <span>{upper("vacations.list")}</span>
+              <h2>{t("vacations.list")}</h2>
               <small>{t("vacations.inclusive")}</small>
             </div>
             {!data ? (
@@ -238,7 +241,9 @@ export default function Vacations() {
             ) : data.vacations.length ? (
               data.vacations.map((vacation) => (
                 <article key={vacation.id}>
-                  <div className="vacation-icon">☀</div>
+                  <div className="vacation-icon">
+                    <Icon name="sun" />
+                  </div>
                   <div>
                     <strong>{vacation.title}</strong>
                     <small>
@@ -249,7 +254,7 @@ export default function Vacations() {
                     onClick={() => removeVacation(vacation.id)}
                     aria-label={t("vacations.delete", { title: vacation.title })}
                   >
-                    ×
+                    <Icon name="close" />
                   </button>
                 </article>
               ))
@@ -263,10 +268,7 @@ export default function Vacations() {
         </div>
         <section className="vacation-habits">
           <div className="section-heading">
-            <div>
-              <span>{upper("vacations.habits")}</span>
-              <h2>{t("vacations.habitsTitle")}</h2>
-            </div>
+            <h2>{t("vacations.habitsTitle")}</h2>
             <p>{t("vacations.habitsText")}</p>
           </div>
           <div className="vacation-habit-list">

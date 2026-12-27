@@ -92,7 +92,6 @@ export const sv: Messages = {
   "unit.week": { one: "vecka", other: "veckor" },
   "unit.period": { one: "period på {days} dagar", other: "perioder på {days} dagar" },
 
-  "habit.eyebrow": "Översikt över vanan",
   "habit.consistency": "Stabilitet",
   "habit.consistencyNote": "för avslutade perioder",
   "habit.successful": "Lyckade perioder",
@@ -109,7 +108,6 @@ export const sv: Messages = {
   "habit.previousScore": "{score} % under de föregående 12 månaderna",
   "habit.noRepeat": "Ingen upprepning",
 
-  "manual.eyebrow": "Manuella registreringar",
   "manual.title": "Lägg till en glömd registrering",
   "manual.text": "Manuella registreringar räknas ihop med slutförda Todoist-uppgifter och finns kvar när du synkar.",
   "manual.date": "Datum för utförandet",
@@ -193,9 +191,7 @@ export const sv: Messages = {
   "rhythm.weekly": { one: "En gång i veckan", other: "{count} gånger i veckan" },
   "rhythm.weeklyNote": "Valfria dagar, måndag–söndag",
 
-  "vacations.eyebrow": "Pauser",
   "vacations.intro": "Lägg till ledighet och välj vilka vanor som ska fortsätta räknas.",
-  "vacations.new": "Ny semester",
   "vacations.plan": "Planera ledighet",
   "vacations.name": "Titel",
   "vacations.nameInput": "Semesterns titel",
@@ -213,7 +209,6 @@ export const sv: Messages = {
   "vacations.delete": "Ta bort {title}",
   "vacations.empty": "Inga semestrar ännu",
   "vacations.emptyNote": "Dina vanor fortsätter som vanligt tills du lägger till ledighet.",
-  "vacations.habits": "Vanor under semestern",
   "vacations.habitsTitle": "Vad ska fortsätta räknas?",
   "vacations.habitsText": "Allt är pausat som standard. Slå bara på vanor som du vill registrera medan du är borta.",
   "vacations.tracked": "Registreras under semestrar",

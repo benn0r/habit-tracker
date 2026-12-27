@@ -102,7 +102,6 @@ export const uk: Messages = {
     other: "періоду по {days} дн.",
   },
 
-  "habit.eyebrow": "Огляд звички",
   "habit.consistency": "Регулярність",
   "habit.consistencyNote": "за завершені періоди",
   "habit.successful": "Успішні періоди",
@@ -119,7 +118,6 @@ export const uk: Messages = {
   "habit.previousScore": "{score}% за попередні 12 місяців",
   "habit.noRepeat": "Без повторення",
 
-  "manual.eyebrow": "Записи вручну",
   "manual.title": "Додати забутий запис",
   "manual.text":
     "Записи, додані вручну, враховуються разом із виконаними завданнями Todoist і зберігаються під час синхронізації.",
@@ -216,9 +214,7 @@ export const uk: Messages = {
   },
   "rhythm.weeklyNote": "Будь-які дні з понеділка до неділі",
 
-  "vacations.eyebrow": "Перерви",
   "vacations.intro": "Додай свою відсутність і вибери звички, які мають враховуватися й надалі.",
-  "vacations.new": "Нова відпустка",
   "vacations.plan": "Сплануй відсутність",
   "vacations.name": "Назва",
   "vacations.nameInput": "Назва відпустки",
@@ -236,7 +232,6 @@ export const uk: Messages = {
   "vacations.delete": "Видалити: {title}",
   "vacations.empty": "Відпусток ще немає",
   "vacations.emptyNote": "Твої звички відстежуються як завжди, доки ти не додаси відсутність.",
-  "vacations.habits": "Звички під час відпустки",
   "vacations.habitsTitle": "Що має враховуватися й надалі?",
   "vacations.habitsText": "Типово все призупинено. Увімкни лише звички, які хочеш відстежувати в дорозі.",
   "vacations.tracked": "Відстежується під час відпусток",

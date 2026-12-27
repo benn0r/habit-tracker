@@ -42,13 +42,12 @@ test("matches language tags and Accept-Language headers", () => {
 
 test("picks plural forms and formats dates per language", () => {
   const { messages } = LOCALES.hr;
-  const { plural, upper } = createTranslator("hr", messages);
+  const { plural } = createTranslator("hr", messages);
   assert.deepEqual(
     [1, 2, 5].map((count) => plural("unit.week", count)),
     ["tjedan", "tjedna", "tjedana"],
   );
   assert.equal(plural("points", -2, { count: "-2" }), "-2 boda");
-  assert.equal(upper("nav.yourHabits"), "TVOJE NAVIKE");
   assert.match(createTranslator("de", LOCALES.de.messages).date(new Date(2026, 7, 9), { dateStyle: "long" }), /August/);
 });
 

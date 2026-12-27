@@ -103,7 +103,6 @@ export const pl: Messages = {
     other: "okresu po {days} dni",
   },
 
-  "habit.eyebrow": "Przegląd nawyku",
   "habit.consistency": "Regularność",
   "habit.consistencyNote": "w zakończonych okresach",
   "habit.successful": "Udane okresy",
@@ -120,7 +119,6 @@ export const pl: Messages = {
   "habit.previousScore": "{score}% w poprzednich 12 miesiącach",
   "habit.noRepeat": "Bez powtarzania",
 
-  "manual.eyebrow": "Wpisy ręczne",
   "manual.title": "Dodaj zapomniany wpis",
   "manual.text":
     "Wpisy ręczne liczą się razem z zadaniami ukończonymi w Todoist i pozostają bez zmian po synchronizacji.",
@@ -217,9 +215,7 @@ export const pl: Messages = {
   },
   "rhythm.weeklyNote": "Dowolne dni, od poniedziałku do niedzieli",
 
-  "vacations.eyebrow": "Przerwy",
   "vacations.intro": "Dodaj swoją nieobecność i wybierz nawyki, które mają się nadal liczyć.",
-  "vacations.new": "Nowy urlop",
   "vacations.plan": "Zaplanuj nieobecność",
   "vacations.name": "Tytuł",
   "vacations.nameInput": "Tytuł urlopu",
@@ -237,7 +233,6 @@ export const pl: Messages = {
   "vacations.delete": "Usuń: {title}",
   "vacations.empty": "Brak urlopów",
   "vacations.emptyNote": "Twoje nawyki są śledzone normalnie, dopóki nie dodasz nieobecności.",
-  "vacations.habits": "Nawyki podczas urlopu",
   "vacations.habitsTitle": "Co ma się nadal liczyć?",
   "vacations.habitsText":
     "Domyślnie wszystko jest wstrzymane. Włącz tylko te nawyki, które chcesz śledzić podczas wyjazdu.",

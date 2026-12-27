@@ -1,8 +1,15 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { LANGUAGES } from "@/lib/i18n";
 import { getTranslator } from "@/lib/i18n/server";
 import I18nProvider from "./I18nProvider";
 import "./globals.css";
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f2f5f4" },
+    { media: "(prefers-color-scheme: dark)", color: "#0e1412" },
+  ],
+};
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getTranslator();

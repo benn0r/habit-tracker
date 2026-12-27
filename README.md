@@ -14,6 +14,10 @@ number of completions per week.
   <img src="docs/screenshots/habit-tracker-mobile.jpg" alt="Habit Tracker on an iPhone-sized screen" width="390">
 </p>
 
+![Habit details in dark mode](docs/screenshots/habit-tracker-dark.jpg)
+
+![Landing page](docs/screenshots/habit-tracker-home.jpg)
+
 The screenshots show the real application UI with deterministic fantasy data;
 no personal or production data is included.
 
@@ -30,6 +34,7 @@ no personal or production data is included.
 - Persistent users, sessions, habits, overrides, synced completions, and manual entries in SQLite
 - MCP server with OAuth, so Claude can read habits and manage missed check-ins and vacations
 - 23 languages, chosen from the browser or a menu, with a landing page address per language
+- Light and dark theme, following the system
 - Mobile navigation and recurrence-aware responsive visualizations
 - Deployment build number shown in the application and health response
 - Gitea Actions pipeline publishing a Docker image for Coolify

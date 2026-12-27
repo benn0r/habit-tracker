@@ -93,7 +93,6 @@ export const hu: Messages = {
   "unit.week": { one: "hét", other: "hét" },
   "unit.period": { one: "időszak ({days} napos)", other: "időszak ({days} napos)" },
 
-  "habit.eyebrow": "A szokás áttekintése",
   "habit.consistency": "Rendszeresség",
   "habit.consistencyNote": "a lezárt időszakokra",
   "habit.successful": "Sikeres időszakok",
@@ -110,7 +109,6 @@ export const hu: Messages = {
   "habit.previousScore": "{score}% az azt megelőző 12 hónapban",
   "habit.noRepeat": "Nem ismétlődik",
 
-  "manual.eyebrow": "Kézi bejegyzések",
   "manual.title": "Elfelejtett bejegyzés pótlása",
   "manual.text":
     "A kézi bejegyzések a Todoistban teljesített feladatokkal együtt számítanak, és szinkronizáláskor is megmaradnak.",
@@ -197,9 +195,7 @@ export const hu: Messages = {
   "rhythm.weekly": { one: "Hetente egyszer", other: "Hetente {count} alkalommal" },
   "rhythm.weeklyNote": "Bármely napokon, hétfőtől vasárnapig",
 
-  "vacations.eyebrow": "Szünetek",
   "vacations.intro": "Add meg a távollétedet, és válaszd ki, mely szokások számítsanak tovább.",
-  "vacations.new": "Új szabadság",
   "vacations.plan": "Távollét tervezése",
   "vacations.name": "Cím",
   "vacations.nameInput": "A szabadság címe",
@@ -217,7 +213,6 @@ export const hu: Messages = {
   "vacations.delete": "Törlés: {title}",
   "vacations.empty": "Még nincs szabadság",
   "vacations.emptyNote": "A szokásaid a megszokott módon folytatódnak, amíg nem adsz hozzá távollétet.",
-  "vacations.habits": "Szokások szabadság alatt",
   "vacations.habitsTitle": "Mi számítson tovább?",
   "vacations.habitsText":
     "Alapértelmezés szerint minden szünetel. Csak azokat a szokásokat kapcsold be, amelyeket távol is követni szeretnél.",

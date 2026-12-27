@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { periodTones, trackedStreak } from "@/lib/habit-status";
 import { buildPeriods, rhythmFor, startOfDay, type Completion, type Period, type Rhythm } from "@/lib/habit-periods";
@@ -8,6 +8,7 @@ import { scheduleLabel } from "@/lib/i18n/habits";
 import type { TextKey } from "@/lib/i18n/translator";
 import { localDate, type Vacation } from "@/lib/vacations";
 import { useI18n } from "@/app/I18nProvider";
+import Icon, { type IconName } from "@/app/Icon";
 import { rich } from "@/app/rich";
 import SiteFooter from "@/app/SiteFooter";
 
@@ -40,7 +41,7 @@ const LAST_APP_VISIT_KEY = "habit-tracker:last-app-visit";
 const AUTO_SYNC_AFTER_MS = 4 * 60 * 60 * 1000;
 const WEEKLY_OPTIONS = [1, 2, 3, 4, 5, 6];
 const RANGES: Range[] = ["30d", "90d", "6m", "ytd", "12m"];
-const TREND_ARROWS: Record<Direction, string> = { improving: "↗", declining: "↘", steady: "→" };
+const TREND_ICONS: Record<Direction, IconName> = { improving: "up", declining: "down", steady: "steady" };
 const stabilityKey = (value: number): TextKey =>
   value >= 80 ? "stability.high" : value >= 60 ? "stability.medium" : "stability.low";
 const signed = (value: number) => `${value > 0 ? "+" : ""}${value}`;
@@ -52,7 +53,7 @@ const periodClass = (period: Period, tone: string) =>
 
 export default function Dashboard() {
   const i18n = useI18n();
-  const { t, upper, plural, date, locale } = i18n;
+  const { t, plural, date, locale } = i18n;
   const [data, setData] = useState<Data | null>(null);
   const [selected, setSelected] = useState("");
   const [syncing, setSyncing] = useState(false);
@@ -73,6 +74,7 @@ export default function Dashboard() {
   const [periodTooltip, setPeriodTooltip] = useState<{ title: string; detail: string; x: number; y: number } | null>(
     null,
   );
+  const heatmap = useRef<HTMLDivElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [view, setView] = useState<View>("heatmap");
   const [range, setRange] = useState<Range>("90d");
@@ -161,6 +163,10 @@ export default function Dashboard() {
     const timeout = window.setTimeout(() => setToast(null), 3200);
     return () => window.clearTimeout(timeout);
   }, [toast]);
+  // Where the year does not fit, start at today.
+  useEffect(() => {
+    if (heatmap.current) heatmap.current.scrollLeft = heatmap.current.scrollWidth;
+  }, [selected, view, data]);
   const allCompletions = useMemo(() => [...(data?.completions || []), ...(data?.manual_completions || [])], [data]);
   const manualEntries = useMemo(
     () =>
@@ -474,7 +480,11 @@ export default function Dashboard() {
     setSelected(taskId);
   };
 
-  const trendLabel = (direction: Direction) => `${TREND_ARROWS[direction]} ${t(`trend.${direction}`)}`;
+  const trendLabel = (direction: Direction) => (
+    <strong className="trend-direction">
+      <Icon name={TREND_ICONS[direction]} /> {t(`trend.${direction}`)}
+    </strong>
+  );
   const syncLabel = syncing ? t("sync.busy") : t("sync.button");
   const lastSync = data?.user.last_sync
     ? t("sync.last", { time: date(data.user.last_sync, { dateStyle: "medium", timeStyle: "short" }) })
@@ -512,10 +522,12 @@ export default function Dashboard() {
           </button>
         </div>
         <div className="side-content">
-          <div className="side-label">{upper("nav.yourHabits")}</div>
+          <div className="side-label">{t("nav.yourHabits")}</div>
           <div className="habit-nav">
             <button className={`overview-link ${isOverview ? "active" : ""}`} onClick={() => selectHabit(ALL_HABITS)}>
-              <span className="habit-icon overview-icon">▦</span>
+              <span className="habit-icon overview-icon">
+                <Icon name="grid" />
+              </span>
               <span>
                 <strong>{t("nav.allHabits")}</strong>
                 <small>{t("nav.overview")}</small>
@@ -536,21 +548,25 @@ export default function Dashboard() {
             ))}
           </div>
           <a className="vacations-link" href="/app/vacations">
-            <span>☀</span>
+            <span>
+              <Icon name="sun" />
+            </span>
             <span>
               <strong>{t("nav.vacations")}</strong>
               <small>{t("nav.vacationsNote")}</small>
             </span>
           </a>
           <a className="vacations-link" href="/app/connections">
-            <span>⌁</span>
+            <span>
+              <Icon name="plug" />
+            </span>
             <span>
               <strong>{t("nav.apps")}</strong>
               <small>{t("nav.appsNote")}</small>
             </span>
           </a>
           <button className="sync" onClick={sync} disabled={syncing}>
-            <span className={syncing ? "spin" : ""}>↻</span> {syncLabel}
+            <Icon name="sync" className={syncing ? "spin" : ""} /> {syncLabel}
           </button>
           <div className="profile">
             <div className="avatar">{data.user.avatar ? <img src={data.user.avatar} alt="" /> : initials}</div>
@@ -560,7 +576,7 @@ export default function Dashboard() {
             </span>
             <form action="/api/auth/logout" method="post">
               <button title={t("nav.logout")} aria-label={t("nav.logout")}>
-                ↗
+                <Icon name="logout" />
               </button>
             </form>
           </div>
@@ -571,27 +587,20 @@ export default function Dashboard() {
           <>
             <header>
               <div>
-                <div className="eyebrow">
-                  <span /> {upper(`range.${range}`)}
-                </div>
                 <h1>{t("overview.title")}</h1>
                 <p>{t("overview.intro")}</p>
               </div>
-              <button className="button ghost compact adjust-rhythm" onClick={sync} disabled={syncing}>
-                <span className={syncing ? "spin" : ""}>↻</span>
-                {syncLabel}
-              </button>
+              <div className="range-picker" role="group" aria-label={t("range.label")}>
+                {RANGES.map((option) => (
+                  <button key={option} className={range === option ? "active" : ""} onClick={() => setRange(option)}>
+                    {t(`range.${option}`)}
+                  </button>
+                ))}
+              </div>
             </header>
-            <div className="range-picker" role="group" aria-label={t("range.label")}>
-              {RANGES.map((option) => (
-                <button key={option} className={range === option ? "active" : ""} onClick={() => setRange(option)}>
-                  {t(`range.${option}`)}
-                </button>
-              ))}
-            </div>
             <div className="stats overview-stats">
               <article>
-                <span>{upper("overview.consistency")}</span>
+                <span>{t("overview.consistency")}</span>
                 <strong>
                   {overviewScore}
                   <em>%</em>
@@ -599,29 +608,29 @@ export default function Dashboard() {
                 <small>{t("overview.consistencyNote")}</small>
               </article>
               <article>
-                <span>{upper("overview.active")}</span>
+                <span>{t("overview.active")}</span>
                 <strong>{summaries.length}</strong>
                 <small>{t("overview.activeNote")}</small>
               </article>
               <article>
-                <span>{upper("overview.met")}</span>
+                <span>{t("overview.met")}</span>
                 <strong>{overviewHits}</strong>
                 <small>{t("overview.metNote")}</small>
               </article>
               <article>
-                <span>{upper("overview.attention")}</span>
+                <span>{t("overview.attention")}</span>
                 <strong className={needsAttention ? "red" : ""}>{needsAttention}</strong>
                 <small>{t("overview.attentionNote")}</small>
               </article>
             </div>
             <article className={`portfolio-card ${portfolioDirection}`}>
               <div>
-                <span>{upper("overview.trend")}</span>
+                <span>{t("overview.trend")}</span>
                 <h2>{t("overview.trendTitle")}</h2>
                 <p>{t("overview.trendText")}</p>
               </div>
               <div className="portfolio-status">
-                <strong>{trendLabel(portfolioDirection)}</strong>
+                {trendLabel(portfolioDirection)}
                 <small>{plural("points", portfolioDelta, { count: signed(portfolioDelta) })}</small>
               </div>
               <svg
@@ -647,8 +656,18 @@ export default function Dashboard() {
                     </span>
                     <b>{summary.score}%</b>
                   </div>
-                  <div className="summary-bar">
-                    <i style={{ width: `${summary.score}%` }} />
+                  <div className="summary-recent">
+                    {summary.periods.map((period, index) => (
+                      <i
+                        key={period.key}
+                        className={periodClass(period, summary.tones[index])}
+                        data-period-state={period.state}
+                        data-period-tone={summary.tones[index]}
+                        aria-label={periodLabel(period)}
+                        onMouseEnter={(event) => showPeriodTooltip(period, event.currentTarget)}
+                        onMouseLeave={() => setPeriodTooltip(null)}
+                      />
+                    ))}
                   </div>
                   <div className="summary-metrics">
                     <div>
@@ -684,25 +703,12 @@ export default function Dashboard() {
                       <small>{t(stabilityKey(summary.stability))}</small>
                     </div>
                   </div>
-                  <div className="summary-recent">
-                    {summary.periods.map((period, index) => (
-                      <i
-                        key={period.key}
-                        className={periodClass(period, summary.tones[index])}
-                        data-period-state={period.state}
-                        data-period-tone={summary.tones[index]}
-                        aria-label={periodLabel(period)}
-                        onMouseEnter={(event) => showPeriodTooltip(period, event.currentTarget)}
-                        onMouseLeave={() => setPeriodTooltip(null)}
-                      />
-                    ))}
-                  </div>
                   <div className="summary-foot">
                     <span>{plural("summary.targets", summary.hits)}</span>
                     <span>
                       {t("summary.streak", { count: summary.streak, unit: unitOf(summary.rhythm, summary.streak) })}
                     </span>
-                    <strong>{t("summary.view")} →</strong>
+                    <strong>{t("summary.view")}</strong>
                   </div>
                 </button>
               ))}
@@ -713,22 +719,17 @@ export default function Dashboard() {
           <>
             <header>
               <div>
-                <div className="eyebrow">
-                  <span /> {upper("habit.eyebrow")}
-                </div>
                 <h1>{displayLabel(habit)}</h1>
                 <p>{habitContextLabel(habit)}</p>
               </div>
               <button className="button ghost compact adjust-rhythm" onClick={openSettings}>
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Zm9 4.2v-1.4l-2.1-.8a7 7 0 0 0-.7-1.7l.9-2-1-1-2 .9a7 7 0 0 0-1.7-.7L13.6 4h-1.4l-.8 2.1a7 7 0 0 0-1.7.7l-2-.9-1 1 .9 2a7 7 0 0 0-.7 1.7l-2.1.8v1.4l2.1.8a7 7 0 0 0 .7 1.7l-.9 2 1 1 2-.9a7 7 0 0 0 1.7.7l.8 2.1h1.4l.8-2.1a7 7 0 0 0 1.7-.7l2 .9 1-1-.9-2a7 7 0 0 0 .7-1.7l2.1-.8Z" />
-                </svg>
+                <Icon name="settings" />
                 {t("settings.open")}
               </button>
             </header>
             <div className="stats">
               <article>
-                <span>{upper("habit.consistency")}</span>
+                <span>{t("habit.consistency")}</span>
                 <strong>
                   {score}
                   <em>%</em>
@@ -736,12 +737,12 @@ export default function Dashboard() {
                 <small>{t("habit.consistencyNote")}</small>
               </article>
               <article>
-                <span>{upper("habit.successful")}</span>
+                <span>{t("habit.successful")}</span>
                 <strong>{completed}</strong>
                 <small>{t("habit.successfulNote")}</small>
               </article>
               <article>
-                <span>{upper("habit.streak")}</span>
+                <span>{t("habit.streak")}</span>
                 <strong>
                   {streak}
                   <em> {unitOf(rhythm, streak)}</em>
@@ -749,15 +750,15 @@ export default function Dashboard() {
                 <small>{streak ? t("habit.streakGoing") : t("habit.streakFresh")}</small>
               </article>
               <article>
-                <span>{upper("habit.missed")}</span>
-                <strong className="red">{elapsed.length - completed}</strong>
+                <span>{t("habit.missed")}</span>
+                <strong className={elapsed.length > completed ? "red" : ""}>{elapsed.length - completed}</strong>
                 <small>{t("habit.missedNote")}</small>
               </article>
             </div>
             <article className={`detail-analytics ${detailAnalytics.direction}`}>
               <div className="detail-analytic-copy">
-                <span>{upper("habit.trend")}</span>
-                <strong>{trendLabel(detailAnalytics.direction)}</strong>
+                <span>{t("habit.trend")}</span>
+                {trendLabel(detailAnalytics.direction)}
                 <small>
                   {plural("points", detailAnalytics.delta, { count: signed(detailAnalytics.delta) })}{" "}
                   {t("habit.trendNote")}
@@ -780,7 +781,7 @@ export default function Dashboard() {
                 />
               </svg>
               <div className="detail-analytic-stat">
-                <span>{upper("stability.title")}</span>
+                <span>{t("stability.title")}</span>
                 <strong>
                   {detailAnalytics.stability}
                   <em>/100</em>
@@ -788,7 +789,7 @@ export default function Dashboard() {
                 <small>{t(stabilityKey(detailAnalytics.stability))}</small>
               </div>
               <div className="detail-analytic-stat">
-                <span>{upper("habit.vsYear")}</span>
+                <span>{t("habit.vsYear")}</span>
                 <strong
                   className={
                     detailAnalytics.comparison === null
@@ -816,7 +817,6 @@ export default function Dashboard() {
             </article>
             <article className="manual-entry-card" aria-labelledby="manual-entry-title">
               <div className="manual-entry-copy">
-                <span>{upper("manual.eyebrow")}</span>
                 <h2 id="manual-entry-title">{t("manual.title")}</h2>
                 <p>{t("manual.text")}</p>
               </div>
@@ -845,7 +845,7 @@ export default function Dashboard() {
                     return (
                       <div key={entry.id}>
                         <span className="manual-entry-icon" aria-hidden="true">
-                          ✓
+                          <Icon name="check" />
                         </span>
                         <span>
                           <strong>{label}</strong>
@@ -857,7 +857,7 @@ export default function Dashboard() {
                           onClick={() => deleteManualCompletion(entry.id)}
                           disabled={manualDeleting === entry.id}
                         >
-                          {manualDeleting === entry.id ? "…" : "×"}
+                          {manualDeleting === entry.id ? "…" : <Icon name="close" />}
                         </button>
                       </div>
                     );
@@ -875,16 +875,26 @@ export default function Dashboard() {
             <article className="chart-card">
               <div className="chart-title">
                 <div>
-                  <span>{upper("range.12m")}</span>
+                  <span>{t("range.12m")}</span>
                   <h2>
                     {view === "heatmap" ? t("chart.year") : view === "trend" ? t("chart.monthly") : t("chart.recent")}
                   </h2>
                 </div>
                 {view === "heatmap" && (
                   <div className="chart-legend">
-                    <i className="done" /> {t("legend.met")} <i className="warning" /> {t("legend.firstMiss")}{" "}
-                    <i className="miss" /> {t("legend.repeatedMiss")} <i className="untracked" />{" "}
-                    {t("legend.untracked")} <i className="none" /> {t("legend.current")}
+                    {(
+                      [
+                        ["done", "legend.met"],
+                        ["warning", "legend.firstMiss"],
+                        ["miss", "legend.repeatedMiss"],
+                        ["untracked", "legend.untracked"],
+                        ["none", "legend.current"],
+                      ] as const
+                    ).map(([tone, key]) => (
+                      <span key={tone}>
+                        <i className={tone} /> {t(key)}
+                      </span>
+                    ))}
                   </div>
                 )}
               </div>
@@ -911,7 +921,7 @@ export default function Dashboard() {
                       ))}
                     </div>
                   )}
-                  <div className={`heatmap-scroll ${rhythm.type}`}>
+                  <div className={`heatmap-scroll ${rhythm.type}`} ref={heatmap}>
                     <div className={`year-grid ${rhythm.type}`}>
                       {periods.map((period, index) => (
                         <i
@@ -981,7 +991,6 @@ export default function Dashboard() {
                 </div>
               )}
               <div className="insight">
-                <span>✦</span>
                 <p>
                   <strong>
                     {t(score >= 80 ? "insight.strong" : score >= 55 ? "insight.forming" : "insight.reset")}
@@ -994,7 +1003,9 @@ export default function Dashboard() {
           </>
         ) : (
           <div className="empty">
-            <span>✓</span>
+            <span>
+              <Icon name="check" />
+            </span>
             <h1>{t("empty.title")}</h1>
             <p>{rich(t("empty.text"))}</p>
             <button className="button primary" onClick={sync}>
@@ -1012,7 +1023,9 @@ export default function Dashboard() {
       )}
       {toast && (
         <div className="save-toast" role="status" aria-live="polite">
-          <span>✓</span>
+          <span>
+            <Icon name="check" />
+          </span>
           <div>
             <strong>{toast.title}</strong>
             <small>{toast.message}</small>
@@ -1023,11 +1036,8 @@ export default function Dashboard() {
         <div className="modal-bg" onMouseDown={() => setSettings(false)}>
           <div className="modal settings-modal" onMouseDown={(e) => e.stopPropagation()}>
             <button className="close" aria-label={t("settings.close")} onClick={() => setSettings(false)}>
-              ×
+              <Icon name="close" />
             </button>
-            <div className="eyebrow">
-              <span /> {upper("settings.open")}
-            </div>
             <h2>{t("settings.title")}</h2>
             <p>{t("settings.intro")}</p>
             <section className="settings-section label-setting">
@@ -1089,12 +1099,16 @@ export default function Dashboard() {
               </div>
               <div className="choices primary-choices">
                 <button className={scheduleIs("todoist") ? "selected" : ""} onClick={() => saveSchedule("todoist")}>
-                  <i>↻</i>
+                  <i>
+                    <Icon name="sync" />
+                  </i>
                   <span>
                     <strong>{t("rhythm.todoist")}</strong>
                     <small>{habit.todoist_recurrence || t("rhythm.todoistNone")}</small>
                   </span>
-                  <b>✓</b>
+                  <b>
+                    <Icon name="check" />
+                  </b>
                 </button>
                 <button className={scheduleIs("daily") ? "selected" : ""} onClick={() => saveSchedule("daily")}>
                   <i>1</i>
@@ -1102,7 +1116,9 @@ export default function Dashboard() {
                     <strong>{t("rhythm.daily")}</strong>
                     <small>{t("rhythm.dailyNote")}</small>
                   </span>
-                  <b>✓</b>
+                  <b>
+                    <Icon name="check" />
+                  </b>
                 </button>
                 <button
                   className={scheduleIs("interval", 2) ? "selected" : ""}
@@ -1113,7 +1129,9 @@ export default function Dashboard() {
                     <strong>{plural("rhythm.interval", 2)}</strong>
                     <small>{t("rhythm.intervalNote")}</small>
                   </span>
-                  <b>✓</b>
+                  <b>
+                    <Icon name="check" />
+                  </b>
                 </button>
                 {WEEKLY_OPTIONS.map((count) => {
                   return (
@@ -1127,7 +1145,9 @@ export default function Dashboard() {
                         <strong>{plural("rhythm.weekly", count)}</strong>
                         <small>{t("rhythm.weeklyNote")}</small>
                       </span>
-                      <b>✓</b>
+                      <b>
+                        <Icon name="check" />
+                      </b>
                     </button>
                   );
                 })}

@@ -94,7 +94,6 @@ export const en = {
   "unit.week": { one: "week", other: "weeks" },
   "unit.period": { one: "period of {days} days", other: "periods of {days} days" },
 
-  "habit.eyebrow": "Habit overview",
   "habit.consistency": "Consistency",
   "habit.consistencyNote": "across completed periods",
   "habit.successful": "Successful periods",
@@ -111,7 +110,6 @@ export const en = {
   "habit.previousScore": "{score}% in the prior 12 months",
   "habit.noRepeat": "No repeat",
 
-  "manual.eyebrow": "Manual entries",
   "manual.title": "Add a missed check-in",
   "manual.text": "Manual entries count together with Todoist completions and stay untouched when you sync.",
   "manual.date": "Completion date",
@@ -195,9 +193,7 @@ export const en = {
   "rhythm.weekly": { one: "Once per week", other: "{count} times per week" },
   "rhythm.weeklyNote": "Any days, Monday–Sunday",
 
-  "vacations.eyebrow": "Tracking breaks",
   "vacations.intro": "Add time away and choose the habits that should keep counting.",
-  "vacations.new": "New vacation",
   "vacations.plan": "Plan time away",
   "vacations.name": "Title",
   "vacations.nameInput": "Vacation title",
@@ -215,7 +211,6 @@ export const en = {
   "vacations.delete": "Delete {title}",
   "vacations.empty": "No vacations yet",
   "vacations.emptyNote": "Your habits continue normally until you add time away.",
-  "vacations.habits": "Habits during vacation",
   "vacations.habitsTitle": "What should keep counting?",
   "vacations.habitsText": "Everything is paused by default. Turn on only habits you want tracked while away.",
   "vacations.tracked": "Tracked during vacations",

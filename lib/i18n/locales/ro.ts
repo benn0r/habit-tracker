@@ -101,7 +101,6 @@ export const ro: Messages = {
     other: "de perioade de {days} zile",
   },
 
-  "habit.eyebrow": "Prezentarea obiceiului",
   "habit.consistency": "Consecvență",
   "habit.consistencyNote": "în perioadele încheiate",
   "habit.successful": "Perioade reușite",
@@ -118,7 +117,6 @@ export const ro: Messages = {
   "habit.previousScore": "{score}% în cele 12 luni anterioare",
   "habit.noRepeat": "Fără repetare",
 
-  "manual.eyebrow": "Înregistrări manuale",
   "manual.title": "Adaugă o înregistrare uitată",
   "manual.text":
     "Înregistrările manuale contează împreună cu sarcinile finalizate în Todoist și se păstrează la sincronizare.",
@@ -212,9 +210,7 @@ export const ro: Messages = {
   },
   "rhythm.weeklyNote": "Orice zile, de luni până duminică",
 
-  "vacations.eyebrow": "Pauze",
   "vacations.intro": "Adaugă-ți absențele și alege obiceiurile care contează în continuare.",
-  "vacations.new": "Vacanță nouă",
   "vacations.plan": "Planifică o absență",
   "vacations.name": "Titlu",
   "vacations.nameInput": "Titlul vacanței",
@@ -232,7 +228,6 @@ export const ro: Messages = {
   "vacations.delete": "Șterge {title}",
   "vacations.empty": "Încă nu există vacanțe",
   "vacations.emptyNote": "Obiceiurile tale continuă normal până când adaugi o absență.",
-  "vacations.habits": "Obiceiuri în vacanță",
   "vacations.habitsTitle": "Ce trebuie să conteze în continuare?",
   "vacations.habitsText":
     "Totul este pe pauză în mod implicit. Activează doar obiceiurile pe care vrei să le urmărești și în absență.",

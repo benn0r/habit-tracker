@@ -100,7 +100,6 @@ export const hr: Messages = {
     other: "razdoblja od {days} dana",
   },
 
-  "habit.eyebrow": "Pregled navike",
   "habit.consistency": "Redovitost",
   "habit.consistencyNote": "u završenim razdobljima",
   "habit.successful": "Uspješna razdoblja",
@@ -117,7 +116,6 @@ export const hr: Messages = {
   "habit.previousScore": "{score}% u prethodnih 12 mjeseci",
   "habit.noRepeat": "Bez ponavljanja",
 
-  "manual.eyebrow": "Ručni unosi",
   "manual.title": "Dodaj zaboravljeni unos",
   "manual.text":
     "Ručni unosi računaju se zajedno sa zadacima dovršenima u Todoistu i ostaju sačuvani pri sinkronizaciji.",
@@ -203,9 +201,7 @@ export const hr: Messages = {
   "rhythm.weekly": { one: "Jednom tjedno", few: "{count} puta tjedno", other: "{count} puta tjedno" },
   "rhythm.weeklyNote": "Bilo koji dani, od ponedjeljka do nedjelje",
 
-  "vacations.eyebrow": "Pauze",
   "vacations.intro": "Dodaj svoju odsutnost i odaberi navike koje se i dalje računaju.",
-  "vacations.new": "Novi odmor",
   "vacations.plan": "Isplaniraj odsutnost",
   "vacations.name": "Naslov",
   "vacations.nameInput": "Naslov odmora",
@@ -223,7 +219,6 @@ export const hr: Messages = {
   "vacations.delete": "Izbriši: {title}",
   "vacations.empty": "Još nema odmora",
   "vacations.emptyNote": "Tvoje se navike prate normalno dok ne dodaš odsutnost.",
-  "vacations.habits": "Navike tijekom odmora",
   "vacations.habitsTitle": "Što se i dalje računa?",
   "vacations.habitsText":
     "Sve je prema zadanim postavkama pauzirano. Uključi samo navike koje želiš pratiti tijekom odsutnosti.",

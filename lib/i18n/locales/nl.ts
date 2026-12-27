@@ -92,7 +92,6 @@ export const nl: Messages = {
   "unit.week": { one: "week", other: "weken" },
   "unit.period": { one: "periode van {days} dagen", other: "periodes van {days} dagen" },
 
-  "habit.eyebrow": "Overzicht van gewoonte",
   "habit.consistency": "Regelmaat",
   "habit.consistencyNote": "over afgeronde periodes",
   "habit.successful": "Geslaagde periodes",
@@ -109,7 +108,6 @@ export const nl: Messages = {
   "habit.previousScore": "{score}% in de 12 maanden daarvoor",
   "habit.noRepeat": "Geen herhaling",
 
-  "manual.eyebrow": "Handmatige check-ins",
   "manual.title": "Vergeten check-in toevoegen",
   "manual.text":
     "Handmatige check-ins tellen mee met voltooide Todoist-taken en blijven behouden bij het synchroniseren.",
@@ -194,9 +192,7 @@ export const nl: Messages = {
   "rhythm.weekly": { one: "Eén keer per week", other: "{count} keer per week" },
   "rhythm.weeklyNote": "Willekeurige dagen, maandag tot en met zondag",
 
-  "vacations.eyebrow": "Pauzes",
   "vacations.intro": "Voeg je vakantie toe en kies welke gewoontes blijven meetellen.",
-  "vacations.new": "Nieuwe vakantie",
   "vacations.plan": "Plan je vrije tijd",
   "vacations.name": "Titel",
   "vacations.nameInput": "Titel van de vakantie",
@@ -214,7 +210,6 @@ export const nl: Messages = {
   "vacations.delete": "{title} verwijderen",
   "vacations.empty": "Nog geen vakanties",
   "vacations.emptyNote": "Je gewoontes lopen gewoon door tot je een vakantie toevoegt.",
-  "vacations.habits": "Gewoontes tijdens vakantie",
   "vacations.habitsTitle": "Wat moet blijven meetellen?",
   "vacations.habitsText": "Standaard staat alles op pauze. Zet alleen aan wat je ook onderweg wilt bijhouden.",
   "vacations.tracked": "Bijgehouden tijdens vakanties",

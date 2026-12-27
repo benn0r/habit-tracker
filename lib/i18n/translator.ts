@@ -20,8 +20,6 @@ export function createTranslator(locale: string, messages: Messages) {
     locale,
     messages,
     t,
-    /** For the small headings the design sets in capitals. */
-    upper: (key: TextKey) => t(key).toLocaleUpperCase(locale),
     plural(key: PluralKey, count: number, params: Params = {}) {
       const forms = messages[key];
       return fill(forms[plurals.select(Math.abs(count))] ?? forms.other, { count, ...params });

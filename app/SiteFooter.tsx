@@ -9,7 +9,8 @@ export default function SiteFooter() {
   const { t } = useI18n();
   return (
     <footer className="site-footer">
-      Habit Tracker · {t("footer.build", { build: BUILD_NUMBER })} <LanguageMenu />
+      <span>Habit Tracker · {t("footer.build", { build: BUILD_NUMBER })}</span>
+      <LanguageMenu />
     </footer>
   );
 }
