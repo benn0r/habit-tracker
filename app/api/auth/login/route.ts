@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
 import { randomBytes } from "crypto";
+import { isLocale } from "@/lib/i18n";
+import { setLanguageCookie } from "@/lib/i18n/cookie";
 import { isConsentPath } from "@/lib/oauth";
 
 export async function GET(request: Request) {
@@ -16,7 +18,11 @@ export async function GET(request: Request) {
     sameSite: "lax",
     maxAge: 600,
   });
-  const next = new URL(request.url).searchParams.get("next");
+  const params = new URL(request.url).searchParams;
+  // The localized landing pages pass their language on to the app.
+  const language = params.get("lang");
+  if (isLocale(language)) setLanguageCookie(response, request, language);
+  const next = params.get("next");
   if (isConsentPath(next)) {
     response.cookies.set("login_next", next, {
       httpOnly: true,

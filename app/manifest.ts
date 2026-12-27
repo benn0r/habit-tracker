@@ -1,10 +1,13 @@
 import type { MetadataRoute } from "next";
+import { getTranslator } from "@/lib/i18n/server";
 
-export default function manifest(): MetadataRoute.Manifest {
+export default async function manifest(): Promise<MetadataRoute.Manifest> {
+  const { t, locale } = await getTranslator();
   return {
     name: "Habit Tracker",
     short_name: "Habits",
-    description: "Turn recurring Todoist tasks into honest habit insights.",
+    lang: locale,
+    description: t("meta.description"),
     start_url: "/",
     display: "standalone",
     background_color: "#f6f2e8",

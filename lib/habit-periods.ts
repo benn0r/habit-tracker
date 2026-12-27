@@ -15,7 +15,8 @@ export type Rhythm = { type: "daily" | "interval" | "weekly"; count: number };
 export type Period = {
   date: Date;
   key: string;
-  label: string;
+  /** Length of the period. */
+  days: number;
   state: HabitPeriodState;
   completed: number;
   target: number;
@@ -114,19 +115,13 @@ export function buildPeriods(
           : stillOpen
             ? "future"
             : "miss";
-    const lastDay = new Date(end);
-    lastDay.setDate(lastDay.getDate() - 1);
-    const range =
-      periodDays === 1
-        ? date.toLocaleDateString(undefined, { dateStyle: "medium" })
-        : `${date.toLocaleDateString(undefined, { month: "short", day: "numeric" })}–${lastDay.toLocaleDateString(undefined, { month: "short", day: "numeric" })}`;
     periods.push({
       date,
       key: `${keyOf(date)}-${periodDays}`,
       state,
       completed,
       target,
-      label: `${range}: ${beforeTrackingStart ? "before tracking started" : onUntrackedVacation ? "vacation · not tracked" : `${completed}/${target} completed`}`,
+      days: periodDays,
     });
   }
   return periods;

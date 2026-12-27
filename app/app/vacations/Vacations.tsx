@@ -1,7 +1,9 @@
 "use client";
 
 import { FormEvent, useEffect, useState } from "react";
-import type { Vacation } from "@/lib/vacations";
+import { scheduleLabel } from "@/lib/i18n/habits";
+import { localDate, type Vacation } from "@/lib/vacations";
+import { useI18n } from "@/app/I18nProvider";
 import SiteFooter from "@/app/SiteFooter";
 
 type Habit = {
@@ -16,18 +18,10 @@ type Habit = {
 type VacationData = { vacations: Vacation[]; habits: Habit[]; user: { name: string; email: string; avatar?: string } };
 
 const displayLabel = (habit: Habit) => habit.label_override || habit.content;
-const scheduleLabel = (habit: Habit) =>
-  habit.override_type === "weekly"
-    ? `${habit.override_count}× per week`
-    : habit.override_type === "interval"
-      ? `Every ${habit.override_count} days`
-      : habit.override_type === "daily"
-        ? "Every day"
-        : habit.todoist_recurrence || "No repeat";
-const formatDate = (value: string) =>
-  new Date(`${value}T12:00:00`).toLocaleDateString(undefined, { dateStyle: "medium" });
 
 export default function Vacations() {
+  const i18n = useI18n();
+  const { t, upper, date } = i18n;
   const [data, setData] = useState<VacationData | null>(null);
   const [title, setTitle] = useState("");
   const [startDate, setStartDate] = useState("");
@@ -54,7 +48,7 @@ export default function Vacations() {
       body: JSON.stringify({ title, startDate, endDate }),
     });
     if (!response.ok) {
-      setError((await response.json()).error || "Could not save vacation");
+      setError(t("vacations.invalid"));
       setSaving(false);
       return;
     }
@@ -115,7 +109,7 @@ export default function Vacations() {
             className="menu-toggle"
             onClick={() => setMenuOpen((open) => !open)}
             aria-expanded={menuOpen}
-            aria-label="Toggle navigation"
+            aria-label={t("nav.toggle")}
           >
             <span />
             <span />
@@ -123,13 +117,13 @@ export default function Vacations() {
           </button>
         </div>
         <div className="side-content">
-          <div className="side-label">YOUR HABITS</div>
+          <div className="side-label">{upper("nav.yourHabits")}</div>
           <div className="habit-nav">
             <a className="side-habit-link" href="/app">
               <span className="habit-icon overview-icon">▦</span>
               <span>
-                <strong>All habits</strong>
-                <small>Dashboard overview</small>
+                <strong>{t("nav.allHabits")}</strong>
+                <small>{t("nav.overview")}</small>
               </span>
             </a>
             {data?.habits.map((habit) => (
@@ -141,7 +135,7 @@ export default function Vacations() {
                 <span className="habit-icon habit-dot" aria-hidden="true" />
                 <span>
                   <strong>{displayLabel(habit)}</strong>
-                  <small>{scheduleLabel(habit)}</small>
+                  <small>{scheduleLabel(i18n, habit)}</small>
                 </span>
               </a>
             ))}
@@ -149,19 +143,19 @@ export default function Vacations() {
           <a className="vacations-link active" href="/app/vacations">
             <span>☀</span>
             <span>
-              <strong>Vacations</strong>
-              <small>Plan tracking breaks</small>
+              <strong>{t("nav.vacations")}</strong>
+              <small>{t("nav.vacationsNote")}</small>
             </span>
           </a>
           <a className="vacations-link" href="/app/connections">
             <span>⌁</span>
             <span>
-              <strong>Connected apps</strong>
-              <small>Set up Claude</small>
+              <strong>{t("nav.apps")}</strong>
+              <small>{t("nav.appsNote")}</small>
             </span>
           </a>
           <button className="sync" onClick={sync} disabled={syncing}>
-            <span className={syncing ? "spin" : ""}>↻</span> {syncing ? "Syncing…" : "Sync Todoist"}
+            <span className={syncing ? "spin" : ""}>↻</span> {syncing ? t("sync.busy") : t("sync.button")}
           </button>
           {data?.user && (
             <div className="profile">
@@ -171,7 +165,9 @@ export default function Vacations() {
                 <small>{data.user.email}</small>
               </span>
               <form action="/api/auth/logout" method="post">
-                <button title="Log out">↗</button>
+                <button title={t("nav.logout")} aria-label={t("nav.logout")}>
+                  ↗
+                </button>
               </form>
             </div>
           )}
@@ -180,31 +176,31 @@ export default function Vacations() {
       <section className="vacation-content">
         <header>
           <div className="eyebrow">
-            <span /> TRACKING BREAKS
+            <span /> {upper("vacations.eyebrow")}
           </div>
-          <h1>Vacations</h1>
-          <p>Add time away and choose the habits that should keep counting.</p>
+          <h1>{t("nav.vacations")}</h1>
+          <p>{t("vacations.intro")}</p>
         </header>
         <div className="vacation-layout">
           <form className="vacation-form" onSubmit={addVacation}>
-            <span>NEW VACATION</span>
-            <h2>Plan time away</h2>
+            <span>{upper("vacations.new")}</span>
+            <h2>{t("vacations.plan")}</h2>
             <label>
-              Title
+              {t("vacations.name")}
               <input
-                aria-label="Vacation title"
+                aria-label={t("vacations.nameInput")}
                 maxLength={80}
                 value={title}
                 onChange={(event) => setTitle(event.target.value)}
-                placeholder="Summer at Dragon Cove"
+                placeholder={t("vacations.placeholder")}
                 required
               />
             </label>
             <div>
               <label>
-                From
+                {t("vacations.from")}
                 <input
-                  aria-label="Vacation start date"
+                  aria-label={t("vacations.fromInput")}
                   type="date"
                   value={startDate}
                   onChange={(event) => setStartDate(event.target.value)}
@@ -212,9 +208,9 @@ export default function Vacations() {
                 />
               </label>
               <label>
-                To
+                {t("vacations.to")}
                 <input
-                  aria-label="Vacation end date"
+                  aria-label={t("vacations.toInput")}
                   type="date"
                   min={startDate}
                   value={endDate}
@@ -229,16 +225,16 @@ export default function Vacations() {
               </p>
             )}
             <button className="button primary" disabled={saving}>
-              {saving ? "Saving…" : "Add vacation"}
+              {saving ? t("vacations.saving") : t("vacations.add")}
             </button>
           </form>
           <section className="vacation-list">
             <div className="section-heading">
-              <span>YOUR VACATIONS</span>
-              <small>Dates are inclusive</small>
+              <span>{upper("vacations.list")}</span>
+              <small>{t("vacations.inclusive")}</small>
             </div>
             {!data ? (
-              <p className="muted">Loading vacations…</p>
+              <p className="muted">{t("vacations.loading")}</p>
             ) : data.vacations.length ? (
               data.vacations.map((vacation) => (
                 <article key={vacation.id}>
@@ -246,18 +242,21 @@ export default function Vacations() {
                   <div>
                     <strong>{vacation.title}</strong>
                     <small>
-                      {formatDate(vacation.start_date)} – {formatDate(vacation.end_date)}
+                      {date(localDate(vacation.start_date))} – {date(localDate(vacation.end_date))}
                     </small>
                   </div>
-                  <button onClick={() => removeVacation(vacation.id)} aria-label={`Delete ${vacation.title}`}>
+                  <button
+                    onClick={() => removeVacation(vacation.id)}
+                    aria-label={t("vacations.delete", { title: vacation.title })}
+                  >
                     ×
                   </button>
                 </article>
               ))
             ) : (
               <div className="vacation-empty">
-                <strong>No vacations yet</strong>
-                <small>Your habits continue normally until you add time away.</small>
+                <strong>{t("vacations.empty")}</strong>
+                <small>{t("vacations.emptyNote")}</small>
               </div>
             )}
           </section>
@@ -265,10 +264,10 @@ export default function Vacations() {
         <section className="vacation-habits">
           <div className="section-heading">
             <div>
-              <span>HABITS DURING VACATION</span>
-              <h2>What should keep counting?</h2>
+              <span>{upper("vacations.habits")}</span>
+              <h2>{t("vacations.habitsTitle")}</h2>
             </div>
-            <p>Everything is paused by default. Turn on only habits you want tracked while away.</p>
+            <p>{t("vacations.habitsText")}</p>
           </div>
           <div className="vacation-habit-list">
             {data?.habits.map((habit) => (
@@ -276,12 +275,12 @@ export default function Vacations() {
                 <span className="habit-icon habit-dot" aria-hidden="true" />
                 <span>
                   <strong>{displayLabel(habit)}</strong>
-                  <small>{habit.track_during_vacations ? "Tracked during vacations" : "Paused during vacations"}</small>
+                  <small>{t(habit.track_during_vacations ? "vacations.tracked" : "vacations.paused")}</small>
                 </span>
                 <span className="toggle">
                   <input
                     type="checkbox"
-                    aria-label={`Track ${displayLabel(habit)} during vacations`}
+                    aria-label={t("vacations.toggle", { habit: displayLabel(habit) })}
                     checked={Boolean(habit.track_during_vacations)}
                     onChange={(event) => setHabitTracking(habit, event.target.checked)}
                   />

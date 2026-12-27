@@ -2,14 +2,24 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getUserId } from "@/lib/auth";
+import { LANGUAGES, localePath } from "@/lib/i18n";
+import { getPathLocale, getTranslator } from "@/lib/i18n/server";
 import { siteUrl } from "@/lib/site";
 import Analytics from "./Analytics";
+import { rich } from "./rich";
 import SiteFooter from "./SiteFooter";
 
 export const dynamic = "force-dynamic";
 
-export function generateMetadata(): Metadata {
-  return { metadataBase: new URL(siteUrl()), alternates: { canonical: "/" } };
+export async function generateMetadata(): Promise<Metadata> {
+  const languages = Object.fromEntries(LANGUAGES.map(({ code, path }) => [code, path]));
+  return {
+    metadataBase: new URL(siteUrl()),
+    alternates: {
+      canonical: localePath((await getPathLocale()) ?? "en"),
+      languages: { ...languages, "x-default": "/" },
+    },
+  };
 }
 
 const sample = Array.from({ length: 63 }, (_, i) =>
@@ -18,7 +28,9 @@ const sample = Array.from({ length: 63 }, (_, i) =>
 
 export default async function Home() {
   if (await getUserId()) redirect("/app");
-  const destination = "/api/auth/login";
+  const { t, upper } = await getTranslator();
+  const pathLocale = await getPathLocale();
+  const destination = `/api/auth/login${pathLocale ? `?lang=${pathLocale}` : ""}`;
   return (
     <main className="landing">
       <Analytics />
@@ -28,39 +40,36 @@ export default async function Home() {
           Tracker
         </Link>
         <a className="button ghost" href={destination}>
-          Log in
+          {t("home.login")}
         </a>
       </nav>
       <section className="hero">
         <div className="eyebrow">
-          <span /> BUILT FOR TODOIST
+          <span /> {upper("home.eyebrow")}
         </div>
         <h1>
-          Your habits.
+          {t("home.title")}
           <br />
-          <em>Honestly.</em>
+          <em>{t("home.titleAccent")}</em>
         </h1>
-        <p>
-          Habit Tracker turns your recurring Todoist tasks into a clear picture of what you actually do — not what you
-          planned to do.
-        </p>
+        <p>{t("home.intro")}</p>
         <a className="button primary" href={destination}>
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M20.5 3.7c-.4-.2-.8-.2-1.2 0L12 8 4.7 3.7a1.2 1.2 0 0 0-1.2 2.1L11.4 10c.4.2.8.2 1.2 0l7.9-4.2c.8-.5.8-1.7 0-2.1ZM4.7 9.3a1.2 1.2 0 1 0-1.2 2.1l7.9 4.2c.4.2.8.2 1.2 0l7.9-4.2a1.2 1.2 0 1 0-1.2-2.1L12 13.2 4.7 9.3Zm0 5.6A1.2 1.2 0 1 0 3.5 17l7.9 4.2c.4.2.8.2 1.2 0l7.9-4.2a1.2 1.2 0 1 0-1.2-2.1L12 18.8l-7.3-3.9Z" />
           </svg>
-          Continue with Todoist
+          {t("home.continue")}
         </a>
-        <small>Read-only access · Your tasks stay in Todoist</small>
+        <small>{t("home.access")}</small>
       </section>
       <section className="preview">
         <div className="preview-head">
           <div>
-            <span className="pill">LAST 12 MONTHS</span>
-            <h2>Show up, over time.</h2>
+            <span className="pill">{upper("range.12m")}</span>
+            <h2>{t("home.previewTitle")}</h2>
           </div>
           <div className="score">
             <strong>87%</strong>
-            <span>consistency</span>
+            <span>{t("home.consistency")}</span>
           </div>
         </div>
         <div className="heatmap">
@@ -70,52 +79,47 @@ export default async function Home() {
         </div>
         <div className="legend">
           <span>
-            <i className="done" /> Done
+            <i className="done" /> {t("state.done")}
           </span>
           <span>
-            <i className="miss" /> Missed
+            <i className="miss" /> {t("state.missed")}
           </span>
           <span>
-            <i className="none" /> Not scheduled
+            <i className="none" /> {t("home.notScheduled")}
           </span>
         </div>
       </section>
       <div className="feature-row">
         <div>
           <b>01</b>
-          <h3>
-            Tag it <code>@habit</code>
-          </h3>
-          <p>Keep planning in Todoist. We automatically find every task with your habit label.</p>
+          <h3>{rich(t("home.tagTitle"))}</h3>
+          <p>{t("home.tagText")}</p>
         </div>
         <div>
           <b>02</b>
-          <h3>Set your real rhythm</h3>
-          <p>Daily, every two days, or four times a week. Override schedules Todoist can’t express.</p>
+          <h3>{t("home.rhythmTitle")}</h3>
+          <p>{t("home.rhythmText")}</p>
         </div>
         <div>
           <b>03</b>
-          <h3>See the whole story</h3>
-          <p>A year of completions and misses, without streak anxiety or selective memory.</p>
+          <h3>{t("home.storyTitle")}</h3>
+          <p>{t("home.storyText")}</p>
         </div>
       </div>
       <section className="mcp-promo" id="claude">
         <div>
-          <span className="pill">WORKS WITH CLAUDE</span>
-          <h2>Ask about your habits.</h2>
-          <p>
-            Connect Claude or another AI app through the built-in MCP server. It can read your habit history, add a
-            check-in you forgot and plan your vacations.
-          </p>
-          <p>You approve every connection and can disconnect it at any time. Your Todoist tasks stay untouched.</p>
+          <span className="pill">{upper("home.claudeEyebrow")}</span>
+          <h2>{t("home.claudeTitle")}</h2>
+          <p>{t("home.claudeText")}</p>
+          <p>{t("home.claudeControl")}</p>
           <a className="button ghost" href={destination}>
-            Log in to connect
+            {t("home.claudeLogin")}
           </a>
         </div>
         <ul>
-          <li>“Which habits did I miss most this month?”</li>
-          <li>“I went running yesterday but forgot to tick it off.”</li>
-          <li>“I’m away from the 3rd to the 10th. Pause my habits.”</li>
+          <li>{t("prompt.missed")}</li>
+          <li>{t("prompt.forgot")}</li>
+          <li>{t("prompt.vacation")}</li>
         </ul>
       </section>
       <SiteFooter />

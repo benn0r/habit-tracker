@@ -29,6 +29,7 @@ no personal or production data is included.
 - Per-habit manual completion entries that can be added, removed, and combined with Todoist history
 - Persistent users, sessions, habits, overrides, synced completions, and manual entries in SQLite
 - MCP server with OAuth, so Claude can read habits and manage missed check-ins and vacations
+- 23 languages, chosen from the browser or a menu, with a landing page address per language
 - Mobile navigation and recurrence-aware responsive visualizations
 - Deployment build number shown in the application and health response
 - Gitea Actions pipeline publishing a Docker image for Coolify
@@ -108,6 +109,14 @@ from the internet without another login in front of them.
 Habit settings and Todoist itself cannot be changed. Days follow the time zone of
 the browser that approved the connection; reconnect to change it. Review and
 disconnect apps under **Connected apps**.
+
+## Languages
+
+Texts live in `lib/i18n/locales`, with English as the source. The type check
+requires every message in every language; a unit test also compares placeholders
+and plural forms. To add a language, add its file, register it in
+`lib/i18n/index.ts` and add its address to the matcher in `proxy.ts`. API errors
+and MCP tools stay in English.
 
 ## Docker
 

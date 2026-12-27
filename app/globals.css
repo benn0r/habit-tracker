@@ -321,6 +321,17 @@ i.future {
   line-height: 1;
   text-align: center;
 }
+.language-menu {
+  margin-left: 8px;
+  padding: 4px 6px;
+  border: 1px solid #dedbd1;
+  border-radius: 5px;
+  background: #fffdf8;
+  color: #56645d;
+  font:
+    12px "DM Sans",
+    sans-serif;
+}
 
 .shell {
   min-height: 100vh;

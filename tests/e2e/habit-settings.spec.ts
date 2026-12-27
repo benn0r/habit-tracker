@@ -49,9 +49,9 @@ test("customizes and resets a habit label", async ({ context, page }) => {
   await expect(page.getByText("Rhythm", { exact: true })).toBeVisible();
   await expect(page.locator(".primary-choices>button")).toHaveCount(9);
   await expect(page.locator(".primary-choices").getByText("Once per week", { exact: true })).toBeVisible();
-  await expect(page.locator(".primary-choices").getByText("Twice per week", { exact: true })).toBeVisible();
-  await expect(page.locator(".primary-choices").getByText("Six times per week", { exact: true })).toBeVisible();
-  await expect(page.locator(".primary-choices").getByText("7 per week", { exact: true })).toHaveCount(0);
+  await expect(page.locator(".primary-choices").getByText("2 times per week", { exact: true })).toBeVisible();
+  await expect(page.locator(".primary-choices").getByText("6 times per week", { exact: true })).toBeVisible();
+  await expect(page.locator(".primary-choices").getByText("7 times per week", { exact: true })).toHaveCount(0);
   await expect(page.locator(".weekly-choices")).toHaveCount(0);
   await page.getByLabel("Tracking start date").fill("2026-08-10");
   await page.getByRole("button", { name: "Save date" }).click();
@@ -66,7 +66,7 @@ test("customizes and resets a habit label", async ({ context, page }) => {
   await expect(page.getByRole("status").locator("small")).toHaveText("Label saved");
   expect(patches.at(-1)).toEqual({ label: "Training session" });
   await expect(page.locator(".label-setting").getByText("Saved", { exact: true })).toHaveCount(0);
-  await page.getByRole("button", { name: /Twice per week/ }).click();
+  await page.getByRole("button", { name: /2 times per week/ }).click();
   await expect(page.getByRole("status").locator("small")).toHaveText("Rhythm saved");
   expect(patches.at(-1)).toEqual({ type: "weekly", count: 2, period: "week" });
   await expect(page.getByRole("heading", { name: "Training session" })).toBeVisible();

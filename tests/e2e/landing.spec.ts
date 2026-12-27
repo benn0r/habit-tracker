@@ -39,14 +39,16 @@ test("redirects an authenticated visitor from the home page to the app", async (
   await expect(page.getByRole("heading", { name: "Your dashboard" })).toBeVisible();
 });
 
-test("search engines find only the landing page", async ({ page, request }) => {
+test("search engines find only the landing pages", async ({ page, request }) => {
   const robots = await (await request.get("/robots.txt")).text();
   expect(robots).toContain("Allow: /\n");
   expect(robots).toContain("Disallow: /app\n");
   expect(robots).toContain(`Sitemap: ${APP_ORIGIN}/sitemap.xml`);
 
   const sitemap = await (await request.get("/sitemap.xml")).text();
-  expect(sitemap.match(/<loc>[^<]*<\/loc>/g)).toEqual([`<loc>${APP_ORIGIN}/</loc>`]);
+  expect(sitemap).toContain(`<loc>${APP_ORIGIN}/</loc>`);
+  expect(sitemap).toContain(`<loc>${APP_ORIGIN}/de</loc>`);
+  expect(sitemap).not.toContain("/app");
 
   await page.goto("/");
   expect(new URL((await page.locator('link[rel="canonical"]').getAttribute("href"))!).href).toBe(`${APP_ORIGIN}/`);

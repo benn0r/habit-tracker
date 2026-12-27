@@ -119,5 +119,5 @@ test("shows untracked vacation periods in grey and excludes them from consistenc
   await expect(page.locator(".chart-legend")).toContainText("Untracked");
   await expect(page.locator(".chart-legend")).not.toContainText("Vacation");
   await page.locator('.year-grid i[data-period-state="vacation"]').first().hover();
-  await expect(page.getByRole("tooltip").locator("small")).toHaveText("vacation · not tracked");
+  await expect(page.getByRole("tooltip").locator("small")).toHaveText("Not tracked during vacation");
 });

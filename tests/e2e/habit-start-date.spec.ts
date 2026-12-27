@@ -47,7 +47,7 @@ test("greys periods before the habit start date and excludes them from analytics
   await expect(page.locator(".chart-legend")).not.toContainText("Before start");
   await beforeStartPeriods.first().hover();
   await expect(page.getByRole("tooltip").locator("strong")).not.toBeEmpty();
-  await expect(page.getByRole("tooltip").locator("small")).toHaveText("before tracking started");
+  await expect(page.getByRole("tooltip").locator("small")).toHaveText("Before tracking started");
 
   await page.goto("/app?habit=all");
   const summary = page.locator(".habit-summary-grid>button").filter({ hasText: "Morning flight" });

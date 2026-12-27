@@ -1,7 +1,9 @@
 import { redirect } from "next/navigation";
 import { getUserId } from "@/lib/auth";
 import { getDb } from "@/lib/db";
+import { getTranslator } from "@/lib/i18n/server";
 import { createOAuth } from "@/lib/oauth";
+import { rich } from "@/app/rich";
 import TimezoneField from "./TimezoneField";
 
 export default async function ConsentPage({
@@ -9,6 +11,7 @@ export default async function ConsentPage({
 }: {
   searchParams: Promise<{ request?: string | string[] }>;
 }) {
+  const { t } = await getTranslator();
   const { request } = await searchParams;
   const secret = typeof request === "string" ? request : "";
   const view = createOAuth(getDb(), process.env.APP_URL || "").consentView(secret);
@@ -16,8 +19,8 @@ export default async function ConsentPage({
     return (
       <main className="access-shell">
         <section className="access-card">
-          <h1>Request expired</h1>
-          <p>Start connecting again from the app you came from.</p>
+          <h1>{t("consent.expired")}</h1>
+          <p>{t("consent.expiredText")}</p>
         </section>
       </main>
     );
@@ -30,27 +33,28 @@ export default async function ConsentPage({
   return (
     <main className="access-shell">
       <section className="access-card">
-        <h1>Connect {view.clientName}?</h1>
+        <h1>{t("consent.title", { app: view.clientName })}</h1>
         <p>
-          Signed in as <strong>{user?.email || user?.name}</strong>. After you allow it, you return to{" "}
-          <strong>{view.redirectHost}</strong>. Only continue if you started this yourself.
+          {rich(t("consent.text"), {
+            b: (content) => <strong>{content === "{user}" ? user?.email || user?.name : view.redirectHost}</strong>,
+          })}
         </p>
-        <p>It will be able to:</p>
+        <p>{t("consent.can")}</p>
         <ul>
-          <li>Read your habits, completions, missed periods and vacations</li>
-          {view.canWrite && <li>Add and delete manual check-ins for missed habits</li>}
-          {view.canWrite && <li>Add, change and delete vacations</li>}
+          <li>{t("consent.read")}</li>
+          {view.canWrite && <li>{t("consent.checkins")}</li>}
+          {view.canWrite && <li>{t("consent.vacations")}</li>}
         </ul>
-        <p>It cannot change habit settings or access your Todoist account.</p>
+        <p>{t("consent.cannot")}</p>
         <form action="/oauth/decision" method="post">
           <input type="hidden" name="request" value={secret} />
           <TimezoneField />
           <div className="access-actions">
             <button className="button primary" name="decision" value="allow">
-              Allow
+              {t("consent.allow")}
             </button>
             <button className="button ghost" name="decision" value="deny">
-              Cancel
+              {t("consent.cancel")}
             </button>
           </div>
         </form>

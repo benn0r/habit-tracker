@@ -2,13 +2,16 @@ import { redirect } from "next/navigation";
 import { getUserId } from "@/lib/auth";
 import { getDb } from "@/lib/db";
 import { createOAuth, WRITE_SCOPE } from "@/lib/oauth";
+import { getTranslator } from "@/lib/i18n/server";
 import { siteUrl } from "@/lib/site";
 import Analytics from "@/app/Analytics";
+import { rich } from "@/app/rich";
 import SiteFooter from "@/app/SiteFooter";
 
 export default async function ConnectionsPage() {
   const userId = await getUserId();
   if (!userId) redirect("/");
+  const { t, date } = await getTranslator();
   const base = siteUrl();
   const endpoint = `${base}/mcp`;
   const grants = createOAuth(getDb(), base).listGrants(userId);
@@ -16,71 +19,59 @@ export default async function ConnectionsPage() {
   return (
     <main className="access-shell">
       <Analytics />
-      <a href="/app">← Dashboard</a>
+      <a href="/app">← {t("apps.back")}</a>
       <section className="access-card">
-        <h1>Connected apps</h1>
+        <h1>{t("nav.apps")}</h1>
         {grants.length ? (
           grants.map((grant) => (
             <div className="access-grant" key={grant.id}>
               <span>
                 <strong>{grant.client_name}</strong>
+                <small>{grant.scope.split(" ").includes(WRITE_SCOPE) ? t("apps.readWrite") : t("apps.read")}</small>
                 <small>
-                  {grant.scope.split(" ").includes(WRITE_SCOPE)
-                    ? "Reads habits; writes check-ins and vacations"
-                    : "Reads habits"}
-                </small>
-                <small>
-                  Connected {grant.created_at.slice(0, 10)} · last used {grant.last_used_at?.slice(0, 10) || "never"} ·{" "}
+                  {t("apps.connected", { date: date(grant.created_at) })} ·{" "}
+                  {grant.last_used_at ? t("apps.lastUsed", { date: date(grant.last_used_at) }) : t("apps.neverUsed")} ·{" "}
                   {grant.timezone}
                 </small>
               </span>
               <form action={`/api/connections/${grant.id}/disconnect`} method="post">
-                <button className="button ghost compact">Disconnect</button>
+                <button className="button ghost compact">{t("apps.disconnect")}</button>
               </form>
             </div>
           ))
         ) : (
-          <p>No apps are connected.</p>
+          <p>{t("apps.none")}</p>
         )}
       </section>
       <section className="access-card">
-        <h2>Set up Claude</h2>
+        <h2>{t("apps.claude")}</h2>
         <ol>
           <li>
-            Open{" "}
-            <a href="https://claude.ai/customize/connectors" target="_blank" rel="noreferrer">
-              Claude’s connector settings
-            </a>
-            , then choose <strong>Add</strong> and <strong>Add custom connector</strong>.
+            {rich(t("apps.step1"), {
+              a: (content) => (
+                <a href="https://claude.ai/customize/connectors" target="_blank" rel="noreferrer">
+                  {content}
+                </a>
+              ),
+            })}
           </li>
-          <li>
-            Enter this address: <code>{endpoint}</code>
-          </li>
-          <li>
-            If Claude asks how to sign in, choose <strong>OAuth</strong> with <strong>Automatic registration</strong>.
-            You need no client ID or secret.
-          </li>
-          <li>Connect, check what Claude may do and choose Allow.</li>
-          <li>
-            In a chat, open <strong>+</strong> → <strong>Connectors</strong> and turn on Habit Tracker.
-          </li>
+          <li>{rich(t("apps.step2", { url: endpoint }))}</li>
+          <li>{rich(t("apps.step3"))}</li>
+          <li>{rich(t("apps.step4"))}</li>
+          <li>{rich(t("apps.step5"))}</li>
         </ol>
-        <p>The connection belongs to your Claude account, so it also works in the desktop and mobile apps.</p>
-        <h2>Set up Claude Code</h2>
+        <p>{t("apps.everywhere")}</p>
+        <h2>{t("apps.claudeCode")}</h2>
         <p>
-          Run <code>{`claude mcp add --transport http habit-tracker ${endpoint}`}</code>, then enter <code>/mcp</code>{" "}
-          in Claude Code to sign in.
+          {rich(t("apps.claudeCodeText", { command: `claude mcp add --transport http habit-tracker ${endpoint}` }))}
         </p>
-        <h2>Other apps</h2>
-        <p>
-          Any app that supports remote MCP servers with OAuth and automatic client registration can use the same
-          address.
-        </p>
-        <h2>Things to ask</h2>
+        <h2>{t("apps.other")}</h2>
+        <p>{t("apps.otherText")}</p>
+        <h2>{t("apps.prompts")}</h2>
         <ul>
-          <li>“Which habits did I miss most this month?”</li>
-          <li>“I went running yesterday but forgot to tick it off.”</li>
-          <li>“Add a vacation from the 3rd to the 10th.”</li>
+          <li>{t("prompt.missed")}</li>
+          <li>{t("prompt.forgot")}</li>
+          <li>{t("prompt.vacation")}</li>
         </ul>
       </section>
       <SiteFooter />
