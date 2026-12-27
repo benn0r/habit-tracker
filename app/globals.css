@@ -2146,13 +2146,27 @@ aside {
   font: normal 32px "DM Serif Display";
   margin: 0 0 12px;
 }
+.access-card h2 {
+  font: normal 23px "DM Serif Display";
+  margin: 24px 0 8px;
+}
+.access-card h2:first-child {
+  margin-top: 0;
+}
+.access-card li + li {
+  margin-top: 6px;
+}
+.access-card li a {
+  text-decoration: underline;
+}
 .access-card p,
 .access-card li {
   font-size: 13px;
   line-height: 1.6;
   color: #56645d;
 }
-.access-card ul {
+.access-card ul,
+.access-card ol {
   padding-left: 18px;
 }
 .access-card code {
@@ -2184,4 +2198,47 @@ aside {
   font-size: 11px;
   color: #6f7973;
   margin-top: 4px;
+}
+
+.mcp-promo {
+  max-width: 980px;
+  margin: 0 auto 70px;
+  padding: 34px;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 34px;
+  align-items: center;
+  background: #fffdf8;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.mcp-promo h2 {
+  font: normal 34px "DM Serif Display";
+  margin: 14px 0 10px;
+}
+.mcp-promo p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #56645d;
+}
+.mcp-promo ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.mcp-promo li {
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: var(--cream);
+  font-size: 14px;
+  line-height: 1.5;
+}
+@media (max-width: 800px) {
+  .mcp-promo {
+    grid-template-columns: 1fr;
+    margin: 0 16px 50px;
+    padding: 24px 20px;
+  }
 }

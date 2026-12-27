@@ -113,6 +113,8 @@ test("an app connects through OAuth, uses its tools and is disconnected", async 
 
   await page.goto("/app/connections");
   await expect(page.getByText("Claude", { exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Set up Claude", exact: true })).toBeVisible();
+  await expect(page.locator("ol code")).toHaveText(resource.resource);
   await page.getByRole("button", { name: "Disconnect" }).click();
   await expect(page.getByText("No apps are connected.")).toBeVisible();
   await expect(client.listTools()).rejects.toThrow();

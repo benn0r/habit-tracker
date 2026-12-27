@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { authenticate } from "./support";
+import { APP_ORIGIN, authenticate } from "./support";
 
 test("landing page presents the Todoist habit workflow", async ({ page }) => {
   await page.goto("/");
@@ -7,6 +7,7 @@ test("landing page presents the Todoist habit workflow", async ({ page }) => {
   await expect(page).toHaveTitle("Habit Tracker — habits, honestly");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Your habits");
   await expect(page.getByRole("link", { name: "Continue with Todoist" })).toHaveAttribute("href", "/api/auth/login");
+  await expect(page.getByRole("heading", { name: "Ask about your habits." })).toBeVisible();
   await expect(page.locator(".nav .brand-logo")).toHaveAttribute("src", "/icons/favicon-rounded-192.png");
   await expect(page.locator(".preview .heatmap i")).toHaveCount(63);
   await expect(page.locator("main.landing > footer.site-footer")).toBeVisible();
@@ -34,4 +35,18 @@ test("redirects an authenticated visitor from the home page to the app", async (
 
   await expect(page).toHaveURL((url) => url.pathname === "/app");
   await expect(page.getByRole("heading", { name: "Your dashboard" })).toBeVisible();
+});
+
+test("search engines find only the landing page", async ({ page, request }) => {
+  const robots = await (await request.get("/robots.txt")).text();
+  expect(robots).toContain("Allow: /\n");
+  expect(robots).toContain("Disallow: /app\n");
+  expect(robots).toContain(`Sitemap: ${APP_ORIGIN}/sitemap.xml`);
+
+  const sitemap = await (await request.get("/sitemap.xml")).text();
+  expect(sitemap.match(/<loc>[^<]*<\/loc>/g)).toEqual([`<loc>${APP_ORIGIN}/</loc>`]);
+
+  await page.goto("/");
+  expect(new URL((await page.locator('link[rel="canonical"]').getAttribute("href"))!).href).toBe(`${APP_ORIGIN}/`);
+  await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(0);
 });

@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { authenticate } from "./support";
+import { APP_ORIGIN, authenticate } from "./support";
 
 test("protected API routes reject anonymous requests", async ({ request }) => {
   const responses = await Promise.all([
@@ -70,4 +70,14 @@ test("authenticated APIs reject invalid vacation and rhythm payloads", async ({ 
   const missingManualEntry = await context.request.delete("/api/habits/not-found/manual-completions/999");
   expect(missingManualEntry.status()).toBe(404);
   expect(await missingManualEntry.json()).toEqual({ error: "Manual entry not found" });
+});
+
+test("logging out returns to the public address, not the container's", async ({ request }) => {
+  const response = await request.post("/api/auth/logout", {
+    headers: { Host: "0.0.0.0:3000" },
+    maxRedirects: 0,
+  });
+  expect(response.status()).toBe(303);
+  expect(response.headers().location).toBe(`${APP_ORIGIN}/`);
+  expect(response.headers()["set-cookie"]).toContain("ritual_session=;");
 });

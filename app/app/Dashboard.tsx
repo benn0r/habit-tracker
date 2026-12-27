@@ -545,7 +545,7 @@ export default function Dashboard() {
             <span>⌁</span>
             <span>
               <strong>Connected apps</strong>
-              <small>Give Claude access</small>
+              <small>Set up Claude</small>
             </span>
           </a>
           <button className="sync" onClick={sync} disabled={syncing}>

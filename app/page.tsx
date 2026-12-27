@@ -1,9 +1,15 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getUserId } from "@/lib/auth";
+import { siteUrl } from "@/lib/site";
 import SiteFooter from "./SiteFooter";
 
 export const dynamic = "force-dynamic";
+
+export function generateMetadata(): Metadata {
+  return { metadataBase: new URL(siteUrl()), alternates: { canonical: "/" } };
+}
 
 const sample = Array.from({ length: 63 }, (_, i) =>
   i % 11 === 0 ? "miss" : i % 5 === 0 ? "soft" : i > 56 ? "none" : "done",
@@ -91,6 +97,25 @@ export default async function Home() {
           <p>A year of completions and misses, without streak anxiety or selective memory.</p>
         </div>
       </div>
+      <section className="mcp-promo" id="claude">
+        <div>
+          <span className="pill">WORKS WITH CLAUDE</span>
+          <h2>Ask about your habits.</h2>
+          <p>
+            Connect Claude or another AI app through the built-in MCP server. It can read your habit history, add a
+            check-in you forgot and plan your vacations.
+          </p>
+          <p>You approve every connection and can disconnect it at any time. Your Todoist tasks stay untouched.</p>
+          <a className="button ghost" href={destination}>
+            Log in to connect
+          </a>
+        </div>
+        <ul>
+          <li>“Which habits did I miss most this month?”</li>
+          <li>“I went running yesterday but forgot to tick it off.”</li>
+          <li>“I’m away from the 3rd to the 10th. Pause my habits.”</li>
+        </ul>
+      </section>
       <SiteFooter />
     </main>
   );
