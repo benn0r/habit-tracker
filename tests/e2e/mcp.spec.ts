@@ -59,6 +59,8 @@ test("an app connects through OAuth, uses its tools and is disconnected", async 
 
   await page.goto(authorizeUrl);
   await expect(page.getByRole("heading", { name: "Connect Claude?" })).toBeVisible();
+  // The address holds the request secret, so it must not reach analytics.
+  await expect(page.locator('script[src="/p/js/script.js"]')).toHaveCount(0);
   await expect(page.getByText("athlete@example.test")).toBeVisible();
   await page.getByRole("button", { name: "Allow" }).click();
   await page.waitForURL(/\/api\/health\?/);

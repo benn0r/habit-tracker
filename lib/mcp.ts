@@ -28,7 +28,7 @@ const range = {
 const habitId = z.string().describe("Habit ID from list_habits");
 
 /** A server for one request, limited to the tools its connection was granted. */
-export function createMcpServer(db: Database, grant: Grant) {
+export function createMcpServer(db: Database, grant: Grant, onCall?: (tool: string, ok: boolean) => void) {
   const server = new McpServer({ name: "habit-tracker", version: "1.0.0" }, { instructions: INSTRUCTIONS });
   const data = createHabitData(db, grant.user_id, grant.timezone);
 
@@ -47,9 +47,11 @@ export function createMcpServer(db: Database, grant: Grant) {
         try {
           // The SDK has already validated the arguments against inputSchema.
           const result = run(args as z.infer<z.ZodObject<Shape>>);
+          onCall?.(name, true);
           return { content: [{ type: "text", text: JSON.stringify(result) }] };
         } catch (error) {
           if (!(error instanceof HabitDataError)) console.error(`MCP tool ${name} failed`, error);
+          onCall?.(name, false);
           const text = error instanceof HabitDataError ? error.message : "Internal error";
           return { content: [{ type: "text", text }], isError: true };
         }

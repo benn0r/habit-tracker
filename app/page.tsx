@@ -3,6 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getUserId } from "@/lib/auth";
 import { siteUrl } from "@/lib/site";
+import Analytics from "./Analytics";
 import SiteFooter from "./SiteFooter";
 
 export const dynamic = "force-dynamic";
@@ -20,6 +21,7 @@ export default async function Home() {
   const destination = "/api/auth/login";
   return (
     <main className="landing">
+      <Analytics />
       <nav className="nav">
         <Link className="brand" href="/">
           <img className="brand-logo" src="/icons/favicon-rounded-192.png" alt="" width="34" height="34" /> Habit

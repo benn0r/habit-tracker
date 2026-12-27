@@ -1,5 +1,6 @@
 import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js";
 import { NextResponse } from "next/server";
+import { trackTool } from "@/lib/analytics";
 import { getDb } from "@/lib/db";
 import { createMcpServer } from "@/lib/mcp";
 import { baseUrl, SCOPES } from "@/lib/oauth";
@@ -26,7 +27,7 @@ function unauthorized(request: Request) {
 export async function POST(request: Request) {
   const grant = authenticate(request);
   if (!grant) return unauthorized(request);
-  const server = createMcpServer(getDb(), grant);
+  const server = createMcpServer(getDb(), grant, (tool, ok) => void trackTool(tool, ok, request));
   const transport = new WebStandardStreamableHTTPServerTransport({
     sessionIdGenerator: undefined,
     enableJsonResponse: true,

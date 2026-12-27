@@ -3,6 +3,7 @@ import { getUserId } from "@/lib/auth";
 import { getDb } from "@/lib/db";
 import { createOAuth, WRITE_SCOPE } from "@/lib/oauth";
 import { siteUrl } from "@/lib/site";
+import Analytics from "@/app/Analytics";
 import SiteFooter from "@/app/SiteFooter";
 
 export default async function ConnectionsPage() {
@@ -14,6 +15,7 @@ export default async function ConnectionsPage() {
 
   return (
     <main className="access-shell">
+      <Analytics />
       <a href="/app">← Dashboard</a>
       <section className="access-card">
         <h1>Connected apps</h1>

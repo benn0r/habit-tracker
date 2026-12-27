@@ -78,16 +78,18 @@ UPDATE_README_SCREENSHOTS=1 npm run test:e2e -- tests/e2e/readme-screenshots.spe
 
 ## Environment variables
 
-| Variable                | Required    | Description                                                                                      |
-| ----------------------- | ----------- | ------------------------------------------------------------------------------------------------ |
-| `APP_URL`               | Production  | Public base URL, for example `https://habits.example.com`.                                       |
-| `TODOIST_CLIENT_ID`     | Yes         | Todoist OAuth application client ID.                                                             |
-| `TODOIST_CLIENT_SECRET` | Yes         | Todoist OAuth application client secret.                                                         |
-| `AUTH_SECRET`           | Recommended | Legacy JWT verification secret used during session migration. New sessions are stored in SQLite. |
-| `CRON_SECRET`           | Recommended | Bearer token protecting scheduled `GET /api/sync` requests.                                      |
-| `SQLITE_PATH`           | No          | SQLite file. Defaults to `./data/habit.db` locally and `/data/habit.db` in Docker.               |
-| `APP_VERSION`           | No          | Deployment identifier. The Gitea pipeline supplies the source commit automatically.              |
-| `PORT`                  | No          | HTTP port. Defaults to `3000`.                                                                   |
+| Variable                | Required    | Description                                                                                                                                 |
+| ----------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `APP_URL`               | Production  | Public base URL, for example `https://habits.example.com`.                                                                                  |
+| `TODOIST_CLIENT_ID`     | Yes         | Todoist OAuth application client ID.                                                                                                        |
+| `TODOIST_CLIENT_SECRET` | Yes         | Todoist OAuth application client secret.                                                                                                    |
+| `AUTH_SECRET`           | Recommended | Legacy JWT verification secret used during session migration. New sessions are stored in SQLite.                                            |
+| `CRON_SECRET`           | Recommended | Bearer token protecting scheduled `GET /api/sync` requests.                                                                                 |
+| `SQLITE_PATH`           | No          | SQLite file. Defaults to `./data/habit.db` locally and `/data/habit.db` in Docker.                                                          |
+| `PLAUSIBLE_DOMAIN`      | No          | Plausible site domain. Pages then load Plausible from `/p/js/script.js` and send views to `/p/api/event`, which the reverse proxy forwards. |
+| `PLAUSIBLE_API_URL`     | No          | Plausible base URL reachable from the server; with `PLAUSIBLE_DOMAIN`, sends one event per MCP tool call.                                   |
+| `APP_VERSION`           | No          | Deployment identifier. The Gitea pipeline supplies the source commit automatically.                                                         |
+| `PORT`                  | No          | HTTP port. Defaults to `3000`.                                                                                                              |
 
 ## Connect Claude (MCP)
 
@@ -177,6 +179,10 @@ datastore.
 Todoist's historical activity availability may depend on the user's Todoist
 plan. Manual sync is available in the application; scheduled sync is protected
 by `CRON_SECRET`.
+
+With `PLAUSIBLE_DOMAIN` set, page views and MCP tool names are counted in
+Plausible, without cookies, habit names or other habit data. The OAuth consent
+page is never counted.
 
 ## License
 
