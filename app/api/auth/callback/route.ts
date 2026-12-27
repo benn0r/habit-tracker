@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import { createSession } from "@/lib/auth";
 import { getDb } from "@/lib/db";
+import { isConsentPath } from "@/lib/oauth";
 import { todoist } from "@/lib/todoist";
 
 export async function GET(request: Request) {
@@ -34,7 +35,8 @@ export async function GET(request: Request) {
      avatar=excluded.avatar,access_token=excluded.access_token`,
     )
     .run(user.id, user.full_name, user.email || null, user.avatar_big || null, access_token);
-  const response = NextResponse.redirect(`${origin}/app?sync=1`);
+  const next = (await cookies()).get("login_next")?.value;
+  const response = NextResponse.redirect(`${origin}${isConsentPath(next) ? next : "/app?sync=1"}`);
   response.cookies.set("ritual_session", await createSession(user.id), {
     httpOnly: true,
     secure: origin.startsWith("https"),
@@ -42,5 +44,6 @@ export async function GET(request: Request) {
     maxAge: 2592000,
   });
   response.cookies.delete("todoist_state");
+  response.cookies.delete("login_next");
   return response;
 }

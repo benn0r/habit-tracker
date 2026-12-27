@@ -55,6 +55,22 @@ export function getDb() {
       end_date TEXT NOT NULL,
       created_at TEXT DEFAULT CURRENT_TIMESTAMP
     );
+    CREATE TABLE IF NOT EXISTS oauth_clients (
+      id TEXT PRIMARY KEY, name TEXT NOT NULL, redirect_uris TEXT NOT NULL, expires_at INTEGER NOT NULL
+    );
+    CREATE TABLE IF NOT EXISTS oauth_grants (
+      id TEXT PRIMARY KEY,
+      user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      client_id TEXT NOT NULL, client_name TEXT NOT NULL,
+      scope TEXT NOT NULL, timezone TEXT NOT NULL,
+      created_at TEXT NOT NULL, last_used_at TEXT
+    );
+    CREATE TABLE IF NOT EXISTS oauth_secrets (
+      hash TEXT PRIMARY KEY, kind TEXT NOT NULL, grant_id TEXT, payload TEXT NOT NULL,
+      used INTEGER NOT NULL DEFAULT 0, expires_at INTEGER NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS idx_oauth_grants_user ON oauth_grants(user_id);
+    CREATE INDEX IF NOT EXISTS idx_oauth_secrets_grant ON oauth_secrets(grant_id);
     CREATE INDEX IF NOT EXISTS idx_completions_user_date ON completions(user_id, completed_at);
     CREATE INDEX IF NOT EXISTS idx_manual_completions_user_task_date
       ON manual_completions(user_id, task_id, completed_at);

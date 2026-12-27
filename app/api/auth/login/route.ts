@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { randomBytes } from "crypto";
+import { isConsentPath } from "@/lib/oauth";
 
 export async function GET(request: Request) {
   const state = randomBytes(24).toString("hex");
@@ -15,5 +16,14 @@ export async function GET(request: Request) {
     sameSite: "lax",
     maxAge: 600,
   });
+  const next = new URL(request.url).searchParams.get("next");
+  if (isConsentPath(next)) {
+    response.cookies.set("login_next", next, {
+      httpOnly: true,
+      secure: origin.startsWith("https"),
+      sameSite: "lax",
+      maxAge: 600,
+    });
+  } else response.cookies.delete("login_next");
   return response;
 }

@@ -32,6 +32,8 @@ test("warns on the first missed period and turns red on the second consecutive m
 
   await page.goto("/app?habit=daily-1");
 
+  // evaluateAll does not wait for the dashboard data to load.
+  await expect(page.locator(".year-grid i").first()).toBeVisible();
   const recentPeriods = await page.locator(".year-grid i").evaluateAll((periods) =>
     periods.slice(-4).map((period) => ({
       state: period.getAttribute("data-period-state"),

@@ -28,6 +28,7 @@ no personal or production data is included.
 - Completion history imported from Todoist activity
 - Per-habit manual completion entries that can be added, removed, and combined with Todoist history
 - Persistent users, sessions, habits, overrides, synced completions, and manual entries in SQLite
+- MCP server with OAuth, so Claude can read habits and manage missed check-ins and vacations
 - Mobile navigation and recurrence-aware responsive visualizations
 - Deployment build number shown in the application and health response
 - Gitea Actions pipeline publishing a Docker image for Coolify
@@ -87,6 +88,23 @@ UPDATE_README_SCREENSHOTS=1 npm run test:e2e -- tests/e2e/readme-screenshots.spe
 | `SQLITE_PATH`           | No          | SQLite file. Defaults to `./data/habit.db` locally and `/data/habit.db` in Docker.               |
 | `APP_VERSION`           | No          | Deployment identifier. The Gitea pipeline supplies the source commit automatically.              |
 | `PORT`                  | No          | HTTP port. Defaults to `3000`.                                                                   |
+
+## Connect Claude (MCP)
+
+The app serves an MCP endpoint at `https://YOUR_DOMAIN/mcp`. In Claude, add a
+custom connector with that URL, sign in with Todoist and approve the access. No
+client ID or secret is needed; clients register themselves. `APP_URL` must be
+the public URL, and `/mcp`, `/oauth/*` and `/.well-known/*` must be reachable
+from the internet without another login in front of them.
+
+| Scope          | Access                                                                   |
+| -------------- | ------------------------------------------------------------------------ |
+| `habits:read`  | Read habits, statistics, missed periods, completions and vacations.      |
+| `habits:write` | Add and delete manual check-ins for missed habits, and manage vacations. |
+
+Habit settings and Todoist itself cannot be changed. Days follow the time zone of
+the browser that approved the connection; reconnect to change it. Review and
+disconnect apps under **Connected apps**.
 
 ## Docker
 
@@ -151,7 +169,7 @@ The workflow embeds `gitea.sha` into the image as its deployment build number.
 ## Data and privacy
 
 Habit Tracker requests Todoist's read-only `data:read` scope and never modifies
-tasks. Todoist access tokens, application sessions, imported and manual
+tasks. Todoist access tokens, hashed MCP tokens, application sessions, imported and manual
 completions, and rhythm overrides are stored in the local SQLite database.
 Protect the persistent volume and back it up like any other credential-bearing
 datastore.

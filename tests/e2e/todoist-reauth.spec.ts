@@ -23,6 +23,8 @@ test("expired Todoist authorization redirects sync through OAuth", async ({ cont
 
   await page.goto("/app");
   const syncButton = page.locator("aside button.sync");
+  // isVisible does not wait for the dashboard data to load.
+  await syncButton.waitFor({ state: "attached" });
   if (!(await syncButton.isVisible())) {
     await page.getByRole("button", { name: "Toggle navigation" }).click();
   }

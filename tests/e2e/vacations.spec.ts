@@ -98,6 +98,8 @@ test("shows untracked vacation periods in grey and excludes them from consistenc
 
   await page.goto("/app?habit=flight");
 
+  // evaluateAll does not wait for the dashboard data to load.
+  await expect(page.locator(".year-grid i").first()).toBeVisible();
   const recentPeriods = await page.locator(".year-grid i").evaluateAll((periods) =>
     periods.slice(-4).map((period) => ({
       state: period.getAttribute("data-period-state"),

@@ -541,6 +541,13 @@ export default function Dashboard() {
               <small>Plan tracking breaks</small>
             </span>
           </a>
+          <a className="vacations-link" href="/app/connections">
+            <span>⌁</span>
+            <span>
+              <strong>Connected apps</strong>
+              <small>Give Claude access</small>
+            </span>
+          </a>
           <button className="sync" onClick={sync} disabled={syncing}>
             <span className={syncing ? "spin" : ""}>↻</span> {syncing ? "Syncing…" : "Sync Todoist"}
           </button>

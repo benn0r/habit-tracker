@@ -458,6 +458,10 @@ aside {
   gap: 11px;
   color: #56645d;
 }
+.vacations-link + .vacations-link {
+  margin-top: -14px;
+  border-top: 0;
+}
 .vacations-link > span:first-child {
   width: 28px;
   height: 28px;
@@ -2123,4 +2127,61 @@ aside {
   .vacations-link {
     margin-bottom: 2px;
   }
+}
+
+.access-shell {
+  max-width: 560px;
+  min-height: 100vh;
+  margin: auto;
+  padding: 45px 18px;
+}
+.access-card {
+  background: #fffdf8;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 25px;
+  margin-top: 24px;
+}
+.access-card h1 {
+  font: normal 32px "DM Serif Display";
+  margin: 0 0 12px;
+}
+.access-card p,
+.access-card li {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #56645d;
+}
+.access-card ul {
+  padding-left: 18px;
+}
+.access-card code {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.access-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+.access-grant {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+.access-grant strong,
+.access-grant small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.access-grant strong {
+  font-size: 13px;
+}
+.access-grant small {
+  font-size: 11px;
+  color: #6f7973;
+  margin-top: 4px;
 }
