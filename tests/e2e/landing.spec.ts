@@ -8,7 +8,8 @@ test("landing page presents the Todoist habit workflow", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Your habits");
   await expect(page.getByRole("link", { name: "Continue with Todoist" })).toHaveAttribute("href", "/api/auth/login");
   await expect(page.getByRole("heading", { name: "Ask about your habits." })).toBeVisible();
-  await expect(page.locator('script[src="/p/js/script.js"]')).toHaveAttribute("data-domain", "habits.example.test");
+  await expect(page.locator('script[src="/p/js/pa-e2e.js"]')).toHaveCount(1);
+  expect(await page.evaluate(() => "plausible" in window)).toBe(true);
   await expect(page.locator(".nav .brand-logo")).toHaveAttribute("src", "/icons/favicon-rounded-192.png");
   await expect(page.locator(".preview .heatmap i")).toHaveCount(63);
   await expect(page.locator("main.landing > footer.site-footer")).toBeVisible();
